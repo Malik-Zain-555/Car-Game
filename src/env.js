@@ -57,7 +57,7 @@ export class Env{
  lamps(W,x,z){const n=smooth(.25,.6,this.night),H=this.halo;if(n<=0){for(const p of this.pts)p.intensity=0;H.visible=false;return}this.lk=(this.lk||0)+1;if(!this.lb||this.lk%12===0){const b=[];for(const l of W.lamps){if(l.down)continue;const d=(l.lx-x)**2+(l.lz-z)**2;if(d<48400)b.push([d,l])}b.sort((a,c)=>a[0]-c[0]);this.lb=b;const p=H.geometry.attributes.position,m=Math.min(90,b.length);for(let i=0;i<m;i++)p.setXYZ(i,b[i][1].lx,b[i][1].y+7.35,b[i][1].lz);p.needsUpdate=true;H.geometry.setDrawRange(0,m)}H.visible=true;H.material.opacity=n*clamp(.3+this.w.haze*.05+this.w.rain*.25,0,.8);
   this.pts.forEach((p,i)=>{const q=this.lb[i];if(!q){p.intensity=0;return}p.position.set(q[1].lx,q[1].y+7.2,q[1].lz);p.intensity=n*95*smooth(4900,1600,(q[1].lx-x)**2+(q[1].lz-z)**2)})}
  // real headlights for the car being driven
- heads(c,on){const h=this.hl;if(!h)return;h.intensity=on?260*smooth(.2,.6,this.night+this.w.rain*.2):0;const s=Math.sin(c.yaw),k=Math.cos(c.yaw);h.position.set(c.x+s*(c.hl-.2),c.y+.75,c.z+k*(c.hl-.2));h.target.position.set(c.x+s*22,c.y-.4-Math.sin(-c.gp)*18,c.z+k*22);h.target.updateMatrixWorld()}
+ heads(c,on){const h=this.hl;if(!h)return;h.intensity=on?180*smooth(.2,.6,this.night+this.w.rain*.2):0;const s=Math.sin(c.yaw),k=Math.cos(c.yaw);h.position.set(c.x+s*(c.hl-.2),c.y+.75,c.z+k*(c.hl-.2));h.target.position.set(c.x+s*22,c.y-.4-Math.sin(-c.gp)*18,c.z+k*22);h.target.updateMatrixWorld()}
  render(scene,cam,full=true){this.post.render(scene,cam,full)}
 }
 const WHITE=new T.Color('#eef3fa'),SAND=new T.Color(),ZERO=new T.Vector3();

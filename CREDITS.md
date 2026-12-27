@@ -6,6 +6,12 @@
 
 **Sound.** Engine recordings from Freesound: Ferrari_motor_idle by jtvdb (CC0), Ferrari 360 Spider by PritzProductions (CC0), BMWM3_01 by ikbenraar ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut into loops. Radio: omfgdude, fupi and rami99 on OpenGameArt (CC0).
 
+**Sound effects.** From Freesound, BigSoundBank and Kenney (kenney.nl), all CC0. By 15HPanska_Ruttner_Jan, Alex_hears_things, AlexanderChe, Alexbuk, audible-edge, Bertsz, Bird_man, conleec, Ev-Dawg, florianreichelt, FreeCarSoundsGaming, GiocoSound, greatsoundstube, harrisonlace, hisoul, jackthemurray, jdr3productions, Jefflix, Joseph SARDIN, keweldog, Kodack, kyles, lastraindrop, launemax, leonelmail, magnuswaker, martian, mhad, MicktheMicGuy, modusmogulus, monosfera, MrFossy, philberts, PhilllChabbb, Pól, qubodup, SamsterBirdies, SpliceSound, squareal, trezz77, TRP, unfa and yfjesse.
+
+**People.** Characters and walking from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), © Microsoft Corporation, MIT licence, made smaller for the web.
+
+**Playing together.** [Trystero](https://github.com/dmotz/trystero) by Dan Motzenbecker (MIT).
+
 **Surfaces and trees.** [Poly Haven](https://polyhaven.com) (CC0).
 
 **Engine.** [three.js](https://threejs.org) (MIT). Lettering: Saira by Omnibus-Type (SIL Open Font License).
