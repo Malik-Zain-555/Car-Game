@@ -48,3 +48,4 @@ body.t #mini{width:120px;height:120px;left:14px;top:14px;bottom:auto}body.t #das
 @media(prefers-reduced-motion:reduce){#count.on{animation-duration:.9s}}
 
 @media(max-height:520px){.top h1{display:none}#menu.solid{background:linear-gradient(90deg,#0c2f27f5 0 40%,#0c2f2700 66%)}.gar{width:min(380px,100%);padding-top:4px;gap:6px}.gar h2{font-size:26px}.st{font-size:13px;gap:2px 10px}.sw{width:30px;min-height:30px;height:30px}.strip{padding:4px 16px 6px}.strip button{padding:6px 10px;font-size:15px}#mini{width:130px;height:130px;left:14px;bottom:14px}#dash{width:150px;height:150px}#spd b{font-size:40px}#gear{font-size:20px}#street{left:160px}.res{max-height:94vh;overflow:auto}.res h2{font-size:34px}.res td{padding:2px 0}#count{font-size:96px}}
+.top h1,.top nav button:not([aria-current=true]),.top .cash{text-shadow:0 1px 6px #0a261f,0 0 2px #0a261f}

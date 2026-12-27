@@ -1,6 +1,6 @@
 import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {clamp,lerp,damp,wrap,smooth} from './util.js';import {car as spec} from './data.js';
-const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);const cache=new Map();
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'plain-images'}});const cache=new Map();
 export function model(id,lod){const k=id+(lod?'.lod':'');if(!cache.has(k))cache.set(k,loader.loadAsync(`assets/cars/${k}.glb`).then(g=>{const s=g.scene;s.updateMatrixWorld(true);const W=['wheel_fl','wheel_fr','wheel_rl','wheel_rr'].map(n=>s.getObjectByName(n));const b=new T.Box3().setFromObject(s.getObjectByName('body'));const wb=new T.Box3().setFromObject(W[0]);const ty=[0,0,0];
  return{scene:s,id,half:[Math.min(1.15,b.max.x),b.max.y,Math.max(b.max.z,-b.min.z)],zf:b.max.z,zr:b.min.z,wheels:W.map(w=>w.position.clone()),r:(wb.max.y-wb.min.y)/2}}).catch(e=>{cache.delete(k);throw e}));return cache.get(k)}
 const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,'rgba(255,255,255,.7)');r.addColorStop(.5,'rgba(255,255,255,.14)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
