@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.png" alt="Chakkar" width="640"></p>
 
-<p align="center">An open-world 3D driving game that runs in the browser, alone or with friends.<br><i>Chakkar</i> is Urdu for a lap, a spin, and a drive with nowhere to be.</p>
+<p align="center">An open-world 3D driving and street-life game that runs in the browser, alone or with friends.<br><i>Chakkar</i> is Urdu for a lap, a spin, and a drive with nowhere to be.</p>
 
 ![Sunset in Lahore](docs/lahore.jpg)
 
@@ -24,13 +24,16 @@ Then open http://localhost:8000.
 ## What is in it
 
 - **21 maps.** Ten cities and valleys built from real street data: Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo. Eight of them come back in another season: Hunza in snow, Basant kites over Lahore, Karachi in the monsoon, autumn in Islamabad and Paris, snow in New York, cherry blossom in Tokyo, fog in London. Three were made for driving: the Cholistan desert rally with Derawar Fort, Ravi Raceway and the stunt yard.
-- **Get out and walk.** Take any car, rickshaw, truck or bus you see. People on the pavement jump clear, get knocked down and get up again.
-- **Police.** Up to five stars, patrol cars, road blocks and a helicopter. Get out of sight or repaint at a workshop to lose them.
-- **A story in twelve jobs**, taxi work, golden cups to find, stunt ramps, daily challenges, driver levels, and a skill chain that pays for near misses, drifts, jumps and smashed street furniture.
+- **On foot.** Walk, run, jump, dodge, block and fight. Talk to people, or pick a fight and see who fights back. Cricket bat, knife, pistol, submachine gun, shotgun and rifle. Take any car, bike, rickshaw, truck or bus you see.
+- **Characters and clothes.** 44 characters to buy and wear, with dyes, patterns, hats and glasses, changed in the fitting room or at a clothes shop.
+- **Food, shops and trouble.** Eat and drink to heal. Clothes, arms, food and general stores, hospitals, cash machines, a workshop that buys stolen cars, and gang hideouts to clear.
+- **Police.** A crime needs a witness who phones it in, or an officer who sees it. Cars are sent one at a time from outside the neighbourhood, and officers get out to arrest you. At five stars there are road blocks and a helicopter. Get out of sight or repaint at a workshop to lose them.
+- **A story in 61 missions** over six acts, with 20 side missions: chases, tails, robberies, bodyguard work, boss fights and more. Also taxi work, golden cups to find, stunt ramps, daily challenges, driver levels, and a skill chain that pays for near misses, drifts, jumps and smashed street furniture.
 - **Races**: sprints, circuits, time trials, drift runs, police escapes and chai deliveries.
 - **Friends.** Make a private room and share the code, or join the open street of a map. You see each other's cars and people, talk, crash and race together.
+- **10 motorbikes** with riders, from a Honda CD70 and CG125 to a Ninja ZX-6R.
 - **24 real cars** to buy, paint and tune, with bodywork that dents.
-- **Recorded sound** for engines, tyres, crashes, kerbs, gravel, grass, horns, sirens and streets.
+- **Recorded sound.** Every car and bike has its own engine recording or its own mix of them, plus tyres, crashes, weapons, voices, horns, sirens and streets.
 - **Picture**: moving clouds and a real sun path, soft shadows, ambient occlusion, reflections on wet roads and water, sun shafts, bloom, motion blur, colour grading, normal and roughness maps, rooms behind windows, light through leaves, rain, snow, falling leaves, dust and lightning.
 
 ## Controls
@@ -43,7 +46,10 @@ Then open http://localhost:8000.
 | F | Get out, get in, take the nearest car |
 | E or Enter | Say yes: start a race or a job, join a friend's race |
 | T, X | Taxi sign, give up the job |
-| V, R | Bring my own car, back on the road |
+| V, R | Bring my own car, back on the road (R reloads on foot) |
+| Left click, right click | Punch or shoot, block or aim |
+| C, G on foot | Dodge, eat or drink |
+| 1 to 7, wheel | Choose a weapon |
 | C, Q | Camera, look back |
 | M | Big map: click to set a route |
 | Y | Talk to friends |
@@ -65,6 +71,8 @@ Browsers connect to each other directly with WebRTC, so there is no game server 
 | `src/car.js`, `src/traffic.js`, `src/route.js` | Car physics and bodywork, traffic, rival and police drivers, route finding |
 | `src/world.js`, `src/landmarks.js`, `src/gen.js` | Roads, buildings, ground, trees, seasons, landmarks, made-up maps |
 | `src/play.js`, `src/jobs.js`, `src/street.js`, `src/people.js` | Walking, police, skills, story, breakable street objects, crowds |
+| `src/combat.js`, `src/law.js`, `src/town.js` | Fights, weapons and food; crimes, witnesses and police; shops, hideouts and talking |
+| `src/story.js`, `src/wear.js`, `src/props.js` | The missions and their words, clothes, things people hold and wear |
 | `src/events.js` | Races, checkpoints, medals |
 | `src/net.js` | Friends: rooms, name tags, chat, shared races |
 | `src/sky.js`, `src/env.js`, `src/post.js`, `src/fx.js` | Sky, light, weather, picture effects, particles |
@@ -73,4 +81,4 @@ Browsers connect to each other directly with WebRTC, so there is no game server 
 
 ## Credits and licences
 
-The car models, map data and one engine recording need credit when you share this game. See [CREDITS.md](CREDITS.md).
+The car models, motorbike models, map data and some of the engine recordings need credit when you share this game. See [CREDITS.md](CREDITS.md).

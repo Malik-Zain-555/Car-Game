@@ -14,6 +14,8 @@ export class FX{
  snow(x,y,z,vx,vz){this.add(x,y+.1,z,vx*.35+(Math.random()-.5)*2,.9+Math.random()*1.3,vz*.35+(Math.random()-.5)*2,.5+Math.random()*.6,.4,1.9,.86,.9,.96,.22)}
  steam(x,y,z,k,dark){const c=dark?.09:.72;this.add(x+(Math.random()-.5)*.4,y,z+(Math.random()-.5)*.3,(Math.random()-.5)*.6,1.4+Math.random(),(Math.random()-.5)*.6,1.1+Math.random(),.35,2.2,c,c,c,.3*k)}
  water(x,y,z){for(let i=0;i<2;i++)this.add(x,y+.3,z,(Math.random()-.5)*1.6,8+Math.random()*4,(Math.random()-.5)*1.6,1.3,.25,1.5,.75,.82,.88,.35,9)}
+ // a fireball that opens fast, then rolls up as black smoke
+ boom(x,y,z){const r=()=>Math.random()-.5;this.add(x,y+1,z,0,0,0,.14,7,9,9,6.5,3.6,.9);for(let i=0;i<34;i++){const a=Math.random()*6.283,s=1+Math.random()*7,u=1+Math.random()*7;this.add(x+r()*2,y+.6+Math.random(),z+r()*2,Math.cos(a)*s,u,Math.sin(a)*s,.35+Math.random()*.55,1.1,3.4+Math.random()*1.6,4.6,1.35+Math.random()*.7,.22,.75)}for(let i=0;i<26;i++){const c=.05+Math.random()*.06;this.add(x+r()*2.4,y+1+Math.random()*2,z+r()*2.4,r()*3,2+Math.random()*2.6,r()*3,1.8+Math.random()*2.2,1.6,5+Math.random()*2.5,c,c,c,.55)}this.sparks(x,y+1,z,0,0,30)}
  fire(x,y,z){this.add(x+(Math.random()-.5)*.5,y,z+(Math.random()-.5)*.4,0,1.8+Math.random(),0,.35+Math.random()*.3,.7,.2,6,2.1,.35,.6)}
  spray(x,y,z,vx,vz){this.add(x,y+.1,z,vx*.45+(Math.random()-.5)*2,1.2+Math.random()*1.6,vz*.45+(Math.random()-.5)*2,.5+Math.random()*.4,.4,2.1,.62,.67,.72,.075)}
  sparks(x,y,z,vx,vz,n){for(let i=0;i<n;i++)this.add(x,y,z,vx*.5+(Math.random()-.5)*8,1+Math.random()*4,vz*.5+(Math.random()-.5)*8,.25+Math.random()*.5,.16,.05,6,3.2,.9,1,9)}
