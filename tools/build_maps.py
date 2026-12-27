@@ -11,6 +11,7 @@ MAPS={ # lat, lon, half-size metres, options
 'karachi':(24.8720,67.0330,1350,dict(floors=(2,7))),
 'islamabad':(33.7220,73.0480,2200,dict(floors=(2,4),terrain=12,sig=5,area=60)),
 'faisalabad':(31.4187,73.0791,1350,dict(floors=(2,4))),
+'chakwal':(32.9310,72.8560,1900,dict(floors=(1,3))),
 'hunza':(36.3160,74.6620,3000,dict(floors=(1,2),terrain=12,sig=2.5)),
 'dubai':(25.1955,55.2730,1600,dict(floors=(3,14))),
 'london':(51.5045,-0.1200,1400,dict(floors=(4,8))),

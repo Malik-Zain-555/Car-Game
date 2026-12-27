@@ -1,10 +1,10 @@
 // Maps that are made up rather than measured: a desert, a race track and a stunt yard. They fill the same structure as the real cities.
 import * as T from 'three';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';import {rng,clamp,lerp,smooth} from './util.js';
 const CLS=['primary','secondary','tertiary','unclassified','service'];
-const H2=(x,z)=>{let n=Math.sin(x*127.1+z*311.7)*43758.5453;return n-Math.floor(n)},VN=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),f=x-i,g=z-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return lerp(lerp(H2(i,j),H2(i+1,j),u),lerp(H2(i,j+1),H2(i+1,j+1),u),v)};
+export const H2=(x,z)=>{let n=Math.sin(x*127.1+z*311.7)*43758.5453;return n-Math.floor(n)},VN=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),f=x-i,g=z-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return lerp(lerp(H2(i,j),H2(i+1,j),u),lerp(H2(i,j+1),H2(i+1,j+1),u),v)};
 // smooth curve through points
-function curve(P,closed,step=9){const n=P.length,o=[],g=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)];for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),m=Math.max(2,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/step));for(let k=0;k<m;k++){const t=k/m,t2=t*t,t3=t2*t;o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t2+(3*b[q]-a[q]-3*c[q]+d[q])*t3)))}}if(!closed)o.push(P[n-1].slice());return o}
-class Builder{
+export function curve(P,closed,step=9){const n=P.length,o=[],g=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)];for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),m=Math.max(2,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/step));for(let k=0;k<m;k++){const t=k/m,t2=t*t,t3=t2*t;o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t2+(3*b[q]-a[q]-3*c[q]+d[q])*t3)))}}if(!closed)o.push(P[n-1].slice());return o}
+export class Builder{
  constructor(id,R){this.D={id,lat:0,lon:0,R,names:[''],classes:CLS,roads:[],buildings:[],water:[],green:[],plaza:[],sand:[],trees:[]};this.nn=0;this.P=[]}
  node(){return this.nn++}
  road(pts,cls,w,name,a,b,fl=4){const D=this.D;let k=D.names.indexOf(name);if(k<0)k=D.names.push(name)-1;this.P.push({pts,w});const d=[];let x=0,z=0;for(const p of pts){const X=Math.round(p[0]*10),Z=Math.round(p[1]*10);d.push(X-x,Z-z);x=X;z=Z}D.roads.push([CLS.indexOf(cls),w,k,fl,a,b,d]);return D.roads.length-1}
@@ -19,8 +19,8 @@ class Builder{
   for(let c=0;c<H.length;c++)raw[c]=Math.round(clamp(lerp(H[c],Y[c],W[c]),-4000,4000)*8);const s2=2*fext/(fn-1);for(let j=0;j<fn;j++)for(let i=0;i<fn;i++)raw[n*n+j*fn+i]=Math.round(clamp(far(i*s2-fext,j*s2-fext),-9000,9000)*3);
   D.roads.forEach((r,i)=>{r[7]=hs[i].map(v=>Math.round(v*20))});D.terrain={n,ext,fn,fext,base:0,raw};this.get=get}
 }
-const stand=mat=>{const o=new Map();const add=(g,m,x=0,y=0,z=0,ry=0,rx=0)=>{g=g.index?g.toNonIndexed():g;if(rx)g.rotateX(rx);if(ry)g.rotateY(ry);g.translate(x,y,z);let a=o.get(m);if(!a)o.set(m,a=[]);a.push(g)};return{add,done:W=>{for(const[m,a]of o){const g=mergeGeometries(a),q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;W.root.add(q);W.disp.push(g)}}}};
-const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.85,...o}),B=(w,h,d)=>new T.BoxGeometry(w,h,d);
+export const stand=mat=>{const o=new Map();const add=(g,m,x=0,y=0,z=0,ry=0,rx=0)=>{g=g.index?g.toNonIndexed():g;if(rx)g.rotateX(rx);if(ry)g.rotateY(ry);g.translate(x,y,z);let a=o.get(m);if(!a)o.set(m,a=[]);a.push(g)};return{add,done:W=>{for(const[m,a]of o){const g=mergeGeometries(a),q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;W.root.add(q);W.disp.push(g)}}}};
+export const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.85,...o}),B=(w,h,d)=>new T.BoxGeometry(w,h,d);
 // ---- Cholistan ---------------------------------------------------------------
 function desert(def){const R=2700,b=new Builder(def.id,R),r=rng('dune');const ring=(n,rad,j)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283+r()*.25,q=rad*(1-j/2+r()*j);return[Math.cos(a)*q,Math.sin(a)*q]});
  const o=b.loop(ring(13,2050,.42),'unclassified',6.6,'Jeep rally track',13),i=b.loop(ring(8,900,.4),'unclassified',6.6,'Fort loop',8);
@@ -67,7 +67,7 @@ function stunts(def){const R=560,b=new Builder(def.id,R);const k=430,P=[[-k,-k*.
   for(let j=0;j<5;j++)for(let i=0;i<=j;i++)W.things.push(['pin',-396-j*3.1,-120+(i-j/2)*3.2,0]);for(let i=0;i<40;i++){const a=i/40*6.283;W.things.push([i%2?'cone':'tyre',Math.cos(a)*62,Math.sin(a)*62,0])}for(let i=0;i<60;i++)W.things.push([['barrel','crate','box','cone','bale'][i%5],-150+(i%12)*2.2,-330+(i/12|0)*2.2,0]);for(let i=0;i<30;i++)W.things.push(['barrel',330+(i%6)*1.3,-40+(i/6|0)*1.3,0]);for(let i=0;i<18;i++)W.things.push(['ball',90+H2(i,3)*110,-80-H2(i,9)*100,0]);
   for(let i=0;i<9;i++){box(-20+i*13,-395+(i%3)*4,.3*i,0,i);if(i%2)box(-20+i*13,-395+(i%3)*4,.3*i,2.6,i+1)}
   s.done(W);W.lm.labels.push({name:'Stunt yard',x:0,z:0})};b.D.loops=[{name:'Yard loop',legs:L.legs,laps:3}];for(let i=0;i<60;i++){const a=i/60*6.283;b.D.trees.push(Math.round(Math.cos(a)*5250),Math.round(Math.sin(a)*5250))}return b.D}
-export const generate=def=>({desert,circuit,stunts})[def.gen](def);
+export const generate=async def=>def.gen==='highway'?(await import('./highway.js')).highway(def):({desert,circuit,stunts})[def.gen](def);
 // small drawing of a made-up map for its card
 export const thumb=D=>{const u=a=>{let x=0,z=0;const o=[];for(let i=0;i<a.length;i+=2){x+=a[i];z+=a[i+1];o.push(+(x/10/D.R*100).toFixed(1),+(z/10/D.R*100).toFixed(1))}return o};return{r:D.roads.map(r=>[r[0]===0?1:r[0]===1?2:r[0]===3?2:3,u(r[6])]),w:[]}};
 // Basant: kites over the roofs

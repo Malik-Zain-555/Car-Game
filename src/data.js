@@ -1,3 +1,4 @@
+import {HMAPS} from './highway.js';
 // Cars: real-world figures (approximate). kw = power, kg = kerb mass, top = km/h, d = driven wheels, g = grip, off = high and soft off the road. Sounds are in engines.js.
 export const CARS=[
 {id:'suzuki-carry',name:'Suzuki Carry (Bolan)',year:1988,kw:29,kg:760,top:120,gears:4,red:6000,d:'r',g:.86,price:0,col:'#e9e9e4',cls:'D'},
@@ -50,6 +51,7 @@ export const PAINTS=['#f1f1ef','#0b0c0e','#8d949b','#a80a0a','#e2510a','#e0b400'
 // Maps: left = traffic keeps left; base = what lies between the buildings; tr = traffic mix; pal = wall tints; walls = texture layers to use
 const PK=['#e8dcc6','#d9c3a0','#cfd3cf','#e6cfc0','#c9b79a','#dfe3df','#d8b48c','#b9c4b4'];
 export const MAPS=[
+{id:'chakwal',name:'Chakwal',country:'Pakistan',blurb:'Home. Pindi Road, Talagang Road and the bypass, street by street',left:1,base:'dirt',pk:1,palm:.1,haze:.35,pal:['#e6cfa6','#d6b384','#c58a5e','#eadfc8','#d8c7a4','#c9d2c4'],walls:[0,2,3,1,5]},
 {id:'lahore',name:'Lahore',country:'Pakistan',blurb:'Walled City, Minar-e-Pakistan, Badshahi Mosque',left:1,base:'dirt',pk:1,palm:.25,sun:[.62,.9],haze:.55,pal:PK,walls:[0,1,2,3,4,5]},
 {id:'karachi',name:'Karachi',country:'Pakistan',blurb:'Mazar-e-Quaid, Saddar and M.A. Jinnah Road',left:1,base:'dirt',pk:1,palm:.6,haze:.4,pal:PK,walls:[0,1,2,5,6]},
 {id:'islamabad',name:'Islamabad',country:'Pakistan',blurb:'Faisal Mosque under the Margalla Hills',left:1,base:'grass',pk:1,palm:.08,haze:.22,fir:.25,pal:['#eee8dc','#dcd6c8','#cfd5d2','#e6dccb','#c8b8a0'],walls:[0,1,6,3],lush:1},
@@ -74,3 +76,4 @@ export const MAPS=[
 {id:'circuit',gen:'circuit',g:2,name:'Ravi Raceway',country:'Race track',blurb:'4 km of kerbs, grandstands and one long straight',left:0,base:'grass',track:1,tint:'night',palm:0,haze:.15,pal:['#dfe3e6','#c9ccd0'],walls:[0,1],time:'16.6',weather:'clear'},
 {id:'stunts',gen:'stunts',g:2,name:'Stunt yard',country:'Playground',blurb:'Ramps, gaps, a bowl and nothing to be careful with',left:0,base:'paved',track:1,tint:'night',palm:.4,haze:.15,pal:['#dfe3e6','#d8b48c'],walls:[0,1],time:'17.4',weather:'clear'},
 ];
+MAPS.push(...HMAPS);
