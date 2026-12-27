@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Shahrah: Open Road</title>
-<meta name="claude:search" content="A 3D open-world driving game in the browser. Drive real cars through real street maps of Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo, with races, checkpoints, drifting, police chases, traffic, weather and day and night. Similar to Forza Horizon or Need for Speed.">
+<title>Chakkar: open-world driving</title>
+<meta name="claude:search" content="A 3D open-world driving game in the browser. Drive real cars through real street maps of Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo, a desert, a race track and a stunt park. Races, story jobs, taxi, police stars, walking, stunts, seasons and playing with friends. Similar to Forza Horizon or Need for Speed.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="src/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 </head><body>
@@ -9,12 +10,13 @@
 <div id="hud" hidden>
  <div id="street"><b></b><span></span></div>
  <canvas id="mini" width="440" height="440" aria-label="Map"></canvas>
- <div id="dash"><canvas id="tacho" width="480" height="480"></canvas><div id="spd"><b>0</b><span>km/h</span></div><div id="gear">N</div><i id="nit"><u></u></i></div>
+ <div id="dash"><canvas id="tacho" width="480" height="480"></canvas><div id="spd"><b>0</b><span>km/h</span></div><div id="gear">N</div><i id="nit"><u></u></i><i id="hp" hidden><u></u></i></div>
  <div id="race" hidden><div class="pos"><b></b><span></span></div><div class="tm"></div><div class="sub"></div></div>
- <div id="prompt" hidden></div><div id="flash"></div><div id="count"></div><div id="warn" hidden></div><div id="cash"></div><div id="want" hidden></div>
- <div id="touch" hidden><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button><button data-k="brk">Brake</button><button data-k="thr">Gas</button><button data-k="hb">Drift</button><button data-k="nit">Nitro</button><button data-k="pause">Menu</button></div>
+ <div id="prompt" hidden></div><div id="flash"></div><div id="count"></div><div id="warn" hidden></div><div id="cash"><b></b><span></span><i><u></u></i></div><div id="stars" hidden></div><div id="combo"></div><div id="say"></div><div id="big"></div><div id="job" hidden><b></b><span></span><em></em></div><div id="chat"></div><div id="tags"></div>
+ <div id="touch" hidden><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button><button data-k="brk">Brake</button><button data-k="thr">Gas</button><button data-k="hb">Drift</button><button data-k="nit">Nitro</button><button data-k="exit">Out</button><button data-k="pause">Menu</button></div>
 </div>
+<div id="bigmap" hidden><canvas></canvas></div>
 <div id="menu"></div>
-<div id="load"><h1>Shahrah</h1><p>Loading the garage</p><i><u></u></i></div>
+<div id="load"><h1><svg class="logo" viewBox="0 0 330 64" role="img" aria-label="Chakkar"><g transform="translate(32 32)"><circle r="29" fill="#dc3a34"/><circle r="24.5" fill="#0a261f"/><path d="M-19 9A21 21 0 1 1 9 19" fill="none" stroke="#f6ac26" stroke-width="7.5" stroke-linecap="round"/><path d="M2.5 11.5 18 17.5 6 29Z" fill="#f6ac26"/><circle r="5.5" fill="#fbf3e1"/></g><text x="74" y="51" font-family="Saira Condensed,Impact,sans-serif" font-weight="800" font-size="60" letter-spacing="1" fill="#fbf3e1">CHAKKAR</text></svg></h1><p>Loading the garage</p><i><u></u></i></div>
 <script type="module" src="src/main.js"></script>
 </body></html>

@@ -47,7 +47,7 @@ export class Env{
   this.scene.environmentIntensity=lerp(.3,.72,day);
   // thunder
   this.flash=Math.max(0,this.flash-dt*3.2);if(this.wn==='storm'){this.bolt-=dt;if(this.bolt<0){this.bolt=5+Math.random()*11;this.flash=1;this.boom=.3+Math.random()*2.2}}
-  const P=this.post,u=P.u;P.wet=w.wet;P.sun.copy(d);P.sunOn=sunny*w.sun*(.35+gold*.75)*clamp(.4+hz*.8,.4,1.4);P.th=lerp(1.5,.85,n);u.bloom.value=lerp(.07,.2,n)+w.rain*.03;u.time.value=t%100;u.ex.value=lerp(1.4,.86,day)*lerp(1,1.32,w.cov*day);u.sunV.value.copy(d);u.sunC.value.copy(sc).multiplyScalar(sunny*w.sun);u.fogD.value=f.density*1.2;u.flash.value=this.flash*this.flash*(1.2+3*n);
+  const P=this.post,u=P.u;P.wet=w.wet;P.sun.copy(d);P.sunOn=sunny*w.sun*(.2+gold*.5)*clamp(.4+hz*.8,.4,1.3);P.th=lerp(1.5,.85,n);u.bloom.value=lerp(.07,.2,n)+w.rain*.03;u.time.value=t%100;u.ex.value=lerp(1.4,.86,day)*lerp(1,1.32,w.cov*day);u.sunV.value.copy(d);u.sunC.value.copy(sc).multiplyScalar(sunny*w.sun);u.fogD.value=f.density*1.2;u.flash.value=this.flash*this.flash*(1.2+3*n);
   // the look of the film: golden evenings, cool nights, green monsoon, blue winter
   const g=u.gain.value,l=u.lift.value;g.set(lerp(1,1.09,gold*day)*lerp(1,.95,n),lerp(1,.985,gold*day),lerp(1,.88,gold*day)*lerp(1,1.09,n));l.set(-.004+.01*gold*day,.002+.004*n,.016+.012*n);if(this.season==='winter'){g.z*=1.05;g.x*=.975}else if(this.season==='monsoon'){g.y*=1.03;g.x*=.98}else if(this.season==='autumn'){g.x*=1.03;g.z*=.95}if(w.sand>.01){g.x*=1+.08*w.sand;g.z*=1-.16*w.sand}u.sat.value=lerp(1.12,1.0,w.cov);
   this.rl.visible=w.rain>.02;if(this.rl.visible){const r=this.rm.uniforms;r.t.value=t;r.o.value=Math.min(1,w.rain)*lerp(.5,.28,n);r.c.value.copy(this.cam.position);r.v.value.copy(vel||ZERO)}
