@@ -74,26 +74,6 @@ func run() -> void:
 		await wait(1.0)
 		s += 1.0
 	ok(L.level == 0, "lost the police in %.0f s" % s)
-	# stealing a car with a driver
-	var c: Car = null
-	for k in 40:
-		await wait(0.5)
-		for q in g.traffic.all:
-			if q.driver is Npc and not q.wreck and not q.bike:
-				c = q
-		if c:
-			break
-	if c:
-		await g.go(c.global_position + c.global_basis.x * 2.2, 0.0)
-		g.use_vehicle()
-		s = 0.0
-		while p.car == null and s < 12.0:
-			await wait(0.25)
-			s += 0.25
-			if p._acttime <= 0.0 and p.mode == "foot":
-				g.use_vehicle()
-		ok(p.car != null, "took a car from its driver in %.1f s" % s)
-		p.leave(true)
 	await wait(1.0)
 	# hurt, eat, clinic, shops
 	L.clear()

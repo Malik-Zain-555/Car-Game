@@ -177,7 +177,7 @@ func scare(p: Vector3, r: float) -> void:
 func witnesses(p: Vector3, r: float) -> int:
 	var k := 0
 	for n in all:
-		if not n.dead and n.role in ["civ", "keeper", "cop"] and n.position.distance_to(p) < r and g.world.core.clear_line(n.position.x, n.position.z, p.x, p.z):
+		if not n.dead and n.role in ["civ", "keeper", "cop"] and n.global_position.distance_to(p) < r and g.world.core.clear_line(n.global_position.x, n.global_position.z, p.x, p.z):
 			k += 1
 	return k
 
@@ -192,17 +192,20 @@ func _physics_process(dt: float) -> void:
 		if c != g.player.car and c.linear_velocity.length() > 2.5 and not c.freeze:
 			movers.append(c)
 	for n: Npc in all.duplicate():
+		# people in cars come and go with their car (their own position is inside it)
+		if n.car:
+			n.tick(dt)
+			continue
 		var d := n.position.distance_to(pp)
-		if n.car == null:
-			n.set_far(d > 38.0)
-			n.visible = d < 170.0
+		n.set_far(d > 38.0)
+		n.visible = d < 170.0
 		if d > (150.0 if n.dead else 210.0) and not n.keep:
 			drop(n)
 			continue
 		n.tick(dt)
 		if n.dead and not n.looted and g.player.car == null and g.player.mode == "foot" and n.t < -0.8 and n.rag_pos().distance_to(g.player.global_position + Vector3(0, 0.4, 0)) < 1.7:
 			loot(n)
-		if n.dead or n.car:
+		if n.dead:
 			continue
 		for c in movers:
 			var q := c.global_transform.affine_inverse() * (n.position + Vector3(0, 0.5, 0))
