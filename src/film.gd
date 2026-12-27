@@ -287,6 +287,10 @@ func _frame(p: Person, c: Vector3, k: int, d: float) -> void:
 	f = f.normalized() if f.length() > 0.05 else p.global_basis.z
 	var r := Vector3(f.z, 0, -f.x)
 	var s := 1.0 if (h - c).dot(Vector3(1, 0, 0.3)) > 0 else -1.0
+	if oh.y - h.y > 0.4 and k % 4 != 2:
+		# someone on the ground: go down there with them, beside the one standing
+		_cut(h + f * 0.75 + r * 1.15 * s + Vector3(0, -0.22, 0), h + f * 0.62 + r * 0.95 * s + Vector3(0, -0.2, 0), h + Vector3(0, -0.08, 0), d + 0.6, 40.0)
+		return
 	match k % 4:
 		0:
 			_cut(oh + f * 0.85 + r * 0.42 * s + Vector3(0, 0.1, 0), oh + f * 0.7 + r * 0.46 * s + Vector3(0, 0.08, 0), h + Vector3(0, -0.06, 0), d + 0.6, 34.0)

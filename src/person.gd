@@ -244,6 +244,11 @@ func play(n: String, blend := 0.22, spd := 1.0, from := -1.0) -> void:
 		n = "idle"
 	if clip != n or not ap.is_playing():
 		clip = n
+		if n == "kneel":
+			# the clip also kneels down and gets up: stay in the part between
+			ap.play_section(n, 1.2, 3.9, blend)
+			ap.speed_scale = spd
+			return
 		ap.play(n, blend)
 		if from >= 0.0:
 			ap.seek(from * ap.current_animation_length)
