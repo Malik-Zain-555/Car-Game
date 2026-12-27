@@ -1,0 +1,9 @@
+import sharp from 'sharp';import fs from 'fs';const P='textures/',O='assets/tex/';
+const f=(t,k)=>['1k','2k'].map(r=>`${P}${t}/${t}_${k}_${r}.webp`).find(fs.existsSync);
+const walls=['beige_wall_001','painted_plaster_wall','white_plaster_rough_01','brick_wall_001','red_brick_03','concrete_wall_006','concrete_wall_008','castle_brick_07'];
+await sharp({create:{width:512,height:4096,channels:3,background:'#888'}}).composite(await Promise.all(walls.map(async(w,i)=>({input:await sharp(f(w,'diff')).resize(512,512).toBuffer(),left:0,top:i*512})))).webp({quality:80}).toFile(O+'walls.webp');
+for(const w of walls)console.log(w,(await sharp(f(w,'diff')).stats()).channels.map(c=>c.mean|0).join());
+for(const[n,t,s]of[['asphalt','asphalt_track',1024],['asphalt2','worn_asphalt',1024],['grass','leafy_grass',1024],['dirt','dirt',1024],['rock','rock_face',1024],['pave','concrete_wall_008',512]])for(const[k,q]of[['diff',80],['nor_gl',85]]){if(k==='nor_gl'&&!['asphalt','rock','grass'].includes(n))continue;const src=f(t,k);if(!src){console.log('missing',t,k);continue}await sharp(src).resize(s,s).webp({quality:q}).toFile(O+n+(k==='diff'?'':'_n')+'.webp')}
+const a=[];for(const[i,[im,v]]of[['broadleaf',0],['broadleaf',3],['fir',0],['fir',2]].entries()){const m=await sharp(P+im+'_albedo.webp').metadata();const w=im==='fir'?520:m.height,hh=1024;a.push({input:await sharp(P+im+'_albedo.webp').extract({left:w*v,top:0,width:w,height:hh}).resize(im==='fir'?260:512,512).toBuffer(),left:i*512+(im==='fir'?126:0),top:0});console.log(im,m.width,m.height,m.channels)}
+await sharp({create:{width:2048,height:512,channels:4,background:{r:60,g:75,b:40,alpha:0}}}).composite(a).webp({quality:82,alphaQuality:90}).toFile(O+'trees.webp');
+await sharp(O+'trees.webp').flatten({background:'#8ac'}).jpeg().toFile('/tmp/trees.jpg');
