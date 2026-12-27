@@ -1,5 +1,6 @@
 import * as T from 'three';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {rng,Grid,clamp,lerp,smooth} from './util.js';import {landmarks} from './landmarks.js';import {generate,kites} from './gen.js';
+import {infill,bazaar} from './bazaar.js';
 const mapData=async def=>def.gen?generate(def):fetch(`assets/maps/${def.file||def.id}.json`).then(r=>{if(!r.ok)throw Error('map '+r.status);return r.json()});
 const RANK={motorway:0,trunk:0,primary:1,secondary:2,tertiary:3,residential:4,unclassified:4,living_street:5,service:6,track:6,pedestrian:7,viaduct:8};
 const tl=new T.TextureLoader();
@@ -21,7 +22,7 @@ function palmTexture(){const c=document.createElement('canvas');c.width=512;c.he
 export async function loadWorld(def,scene,Q,onProgress=()=>{}){
  const [S,D]=await Promise.all([common(),mapData(def)]);onProgress(.3);
  const W=new World(def,D,S,scene,Q);if(D.terrain?.raw)W.setTerrain(D.terrain.raw);else if(D.terrain){const b=await fetch(`assets/maps/${def.file||def.id}.terrain.json`).then(r=>r.json());const s=atob(b.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);W.setTerrain(new Int16Array(u.buffer))}
- const steps=['roads','ground','buildings','street','trees','props'];for(let i=0;i<steps.length;i++){if(steps[i]==='street')W.late();W[steps[i]]();onProgress(.3+.7*(i+1)/steps.length);await new Promise(r=>setTimeout(r))}
+ const steps=['roads','ground','buildings','street','trees','props'];for(let i=0;i<steps.length;i++){if(steps[i]==='buildings')infill(W);if(steps[i]==='street')W.late();W[steps[i]]();if(steps[i]==='props')bazaar(W);onProgress(.3+.7*(i+1)/steps.length);await new Promise(r=>setTimeout(r))}
  return W}
 
 const undelta=(a)=>{const o=new Float32Array(a.length);let x=0,z=0;for(let i=0;i<a.length;i+=2){x+=a[i];z+=a[i+1];o[i]=x/10;o[i+1]=z/10}return o};

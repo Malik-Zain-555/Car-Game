@@ -65,6 +65,8 @@ export class Sound{
  // the radio is part of the car: it stops when you get out
  inCar(v){this.offRadio=!v;if(this.mu&&this.st)v?this.mu.play().catch(()=>{}):this.mu.pause()}
  volume(v,m){this.vol=v;this.mus=m;if(this.master)this.master.gain.value=v;if(this.mu)this.mu.volume=m}
+ // somebody is speaking: the radio and the street step back
+ duck(s){if(this.mu)this.mu.volume=this.mus*.3;this.out?.gain.setTargetAtTime(.55,this.ctx.currentTime,.08);clearTimeout(this.dk);this.dk=setTimeout(()=>{if(this.mu)this.mu.volume=this.mus;this.out?.gain.setTargetAtTime(1,this.ctx.currentTime,.3)},s*1000)}
  pause(p){if(!this.ctx)return;p?this.ctx.suspend():this.ctx.resume();if(this.mu&&this.st&&!this.offRadio)p?this.mu.pause():this.mu.play().catch(()=>{})}
  stopAll(){for(const k of[...this.eng.keys()])this.drop(k);for(const k in this.loops){this.loops[k].s.stop();delete this.loops[k]}this.horn(false)}
 }

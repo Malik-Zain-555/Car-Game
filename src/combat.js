@@ -54,7 +54,7 @@ export class Combat{
  explode(c){const G=this.G;c.burnt=1;c.free=1e9;c.col?.set('#0b0b0c');this.blast(c.x,c.y,c.z);if(c.rd)this.P.unseat(c)}
  blast(x,y,z){const G=this.G;G.snd.hit('boom',{at:[x,z],g:1.3});G.fx.boom(x,y,z);for(let i=0;i<30;i++)G.fx.fire(x+rnd(-1.6,1.6),y+rnd(.3,2.4),z+rnd(-1.6,1.6));G.fx.chips(x,y+1,z,0,0,30,['#15171a','#dfeaf2','#5a2f16'],.13);const m=G.me,d=Math.hypot(m.x-x,m.z-z);G.shake=Math.max(G.shake,clamp(1.3-d/30,0,1));if(d<8)this.hurtMe((8-d)*13,'blast');for(const p of[...G.people.L]){const q=Math.hypot(p.x-x,p.z-z);if(q<8)this.hurt(p,(8-q)*22,G.me,'blast')}G.people.scare(x,z,60)}
  // ---- the player gets hurt ----
- hurtMe(d,kind,from){const G=this.G,f=G.foot;if(this.dead||G.run||G.mode!=='play'&&!G.testing)return;const mel=kind==='punch'||kind==='blade';if(f&&(f.inv>0||f.scene)){return}d*=(+G.save.diff||.9)*(G.play.job?.def?.easy||1);
+ hurtMe(d,kind,from){const G=this.G,f=G.foot;if(this.dead||G.run||G.cine.on||G.play.scene||G.mode!=='play'&&!G.testing)return;const mel=kind==='punch'||kind==='blade';if(f&&(f.inv>0||f.scene)){return}d*=(+G.save.diff||.9)*(G.play.job?.def?.easy||1);
   if(mel&&f&&f.guard&&from&&Math.abs(wrap(Math.atan2(from.x-f.x,from.z-f.z)-f.yaw))<1.3){d*=.2;G.snd.hit('body',{g:.35});from.stun=Math.max(from.stun||0,.35)}
   if(kind==='gun'||kind==='blast'){const a=Math.min(this.arm,d*.75);this.arm-=a;d-=a;if(!f)d*=.4}this.hp-=d;this.hitT=G.t;G.hurtT=Math.min(1,(G.hurtT||0)+.25+d*.02);if(from&&from.x!==undefined)this.hd=Math.atan2(from.x-G.me.x,from.z-G.me.z);if(d>3)G.snd.hit(fem(this.look().id)?'pain_female':'pain_male',{g:.7});
   if(f&&f.st==='walk'&&d>4&&kind!=='gun'){f.act={t:.28,busy:0};f.clip=d>12?CL.hith:CL.hit;f.re=1;f.rate=1.2;if(from){f.vx=Math.sin(from.yaw||0)*2;f.vz=Math.cos(from.yaw||0)*2}}if(this.hp<=0)this.wasted(kind)}
@@ -78,7 +78,7 @@ export class Combat{
  eat(k){const f=this.G.foot,q=FOOD[k];if(!f)return;const dr=!q.off;f.act={t:dr?3.6:2.7,busy:1,food:q,k};f.clip=dr?CL.drink:CL.eat;f.from=dr?2.4:0;f.re=1;f.rate=dr?1.9:.52;f.hold=dr?q.hold:null;f.off=q.off||null;dr?this.G.snd.hit('clink',{g:.4,delay:.5}):this.G.snd.fx('eat_1',{g:.7,delay:.8});if(!dr)this.G.snd.fx('eat_2',{g:.6,delay:1.7})}
  ate(q){const G=this.G;this.hp=Math.min(100,this.hp+q.hp);this.stam=Math.min(1,this.stam+(q.st||.15));if(q.boost)this.bst=q.boost;G.ui.flash(q.n,`+${q.hp} health`);if(G.play.job)G.play.job.ate=(G.play.job.ate||0)+1}
  // what the player wears
- look(){const s=this.G.save,w=s.wd||{};return{id:s.hero||'male_adult_15',dye:w.dye||null,hat:w.hat||null,eye:w.eye||null}}
+ look(){const s=this.G.save,w=s.wd||{};return{id:s.hero||'male_adult_08',dye:w.dye||null,hat:w.hat||null,eye:w.eye||null}}
  dress(){const f=this.G.foot;if(f)Object.assign(f,this.look());const r=this.G.car?.rd;if(r)Object.assign(r,this.look())}
  // ---- the player on foot, every frame ----
  walk(dt,inp){const G=this.G,f=G.foot,W=G.W,w=this.wp;f.inv=Math.max(0,(f.inv||0)-dt);this.cd-=dt;this.hot-=dt;this.bst-=dt;let run=false;

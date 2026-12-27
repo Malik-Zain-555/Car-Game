@@ -3,7 +3,7 @@ import * as T from 'three';import {SunLight} from 'three/addons/lights/SunLight.
 import {clamp,lerp,smooth,damp} from './util.js';
 // pr: most device pixels per CSS pixel. scale: share of that the 3D scene is drawn at before sharpening.
 export const QUALITY={
-low:{fast:1,pr:1,scale:.75,shadow:0,trees:1400,mask:1024,lights:0,spot:0,traffic:12,peds:10,props:.4,far:1800,grass:0,fall:500,post:{aa:0,ao:0,ssr:0,bloom:0,mb:0,sharp:.3}},
+low:{fast:1,pr:1,scale:.75,shadow:0,trees:1400,mask:1024,lights:0,spot:0,traffic:14,peds:14,props:.65,far:1800,grass:0,fall:500,post:{aa:0,ao:0,ssr:0,bloom:0,mb:0,sharp:.3}},
 medium:{pr:1,scale:.9,shadow:1280,dist:120,trees:3200,mask:2048,lights:2,spot:1,traffic:20,peds:22,props:.8,far:3200,grass:0,fall:1100,post:{aa:0,ao:8,ssr:14,bloom:5,mb:1,drops:1,sharp:.24}},
 high:{pr:1.25,scale:1,shadow:2048,dist:180,trees:6500,mask:2048,lights:4,spot:1,traffic:28,peds:34,props:1,far:5000,treeShadow:true,grass:5000,fall:2000,post:{aa:2,ao:12,ssr:22,bloom:6,mb:1,drops:1,sharp:.18}},
 ultra:{pr:2,scale:1,shadow:3072,dist:260,trees:14000,mask:4096,lights:6,spot:1,traffic:36,peds:46,props:1,far:7000,treeShadow:true,grass:12000,fall:3000,cube:128,post:{aa:4,ao:18,ssr:32,bloom:7,mb:1,drops:1,sharp:.14}}};
