@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Shahrah: Open Road</title>
+<meta name="claude:search" content="A 3D open-world driving game in the browser. Drive real cars through real street maps of Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo, with races, checkpoints, drifting, police chases, traffic, weather and day and night. Similar to Forza Horizon or Need for Speed.">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div id="hud" hidden>
+ <div id="street"><b></b><span></span></div>
+ <canvas id="mini" width="440" height="440" aria-label="Map"></canvas>
+ <div id="dash"><canvas id="tacho" width="480" height="480"></canvas><div id="spd"><b>0</b><span>km/h</span></div><div id="gear">N</div><i id="nit"><u></u></i></div>
+ <div id="race" hidden><div class="pos"><b></b><span></span></div><div class="tm"></div><div class="sub"></div></div>
+ <div id="prompt" hidden></div><div id="flash"></div><div id="count"></div><div id="warn" hidden></div><div id="cash"></div><div id="want" hidden></div>
+ <div id="touch" hidden><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button><button data-k="brk">Brake</button><button data-k="thr">Gas</button><button data-k="hb">Drift</button><button data-k="nit">Nitro</button><button data-k="pause">Menu</button></div>
+</div>
+<div id="menu"></div>
+<div id="load"><h1>Shahrah</h1><p>Loading the garage</p><i><u></u></i></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

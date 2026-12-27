@@ -1,0 +1,6 @@
+*.glb binary
+*.mp3 binary
+*.webp binary
+*.jpg binary
+*.woff2 binary
+*.bat text eol=crlf
