@@ -216,7 +216,8 @@ export class World{
 {const g=World.prototype.roads;World.prototype.roads=function(){this.paintMask();g.call(this)}}
 export const NOISE=`
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+uniform sampler2D nzT;
+float vn(vec2 p){vec2 i=floor(p),f=p-i;return textureLod(nzT,(i+f*f*(3.-2.*f)+.5)*.00390625,0.).r;}
 
 float hl1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float leaf(vec2 p){float r=0.;p*=6.;float aw=min(1.,length(fwidth(p))*1.4);for(int k=0;k<3;k++){vec2 i=floor(p),f=fract(p)-.5;float h=hl1(i+float(k)*17.),a=h*37.;f-=(vec2(hl1(i+1.3),hl1(i+5.7))-.5)*.36;f=mat2(cos(a),-sin(a),sin(a),cos(a))*f;float d=length(vec2(f.x,f.y*(2.+f.x*2.4)));r=max(r,smoothstep(.34+aw*.3,.3-aw*.3,d)*step(.3,h)*(.72+.28*h));p=p*1.17+vec2(5.3,2.9);}return mix(r,.45,aw*aw);}
