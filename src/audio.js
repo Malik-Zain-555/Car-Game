@@ -1,5 +1,5 @@
 // Sound: recorded engines, crashes, horns, sirens, footsteps and streets, placed around the listener.
-import {clamp,lerp,smooth,wrap} from './util.js';import {VOICE} from './engines.js';
+import {clamp,lerp,smooth,wrap} from './util.js';import {VOICE} from './engines.js';import {PACK} from './pack.js';
 export const STATIONS=[['Off',null],['Chill lofi inspired (omfgdude)','chill_lofi'],['Funky Hip Hop Lofi Jam (omfgdude)','funky_lofi_jam'],['Mystery Go Brrrr (fupi)','mystery_go_brrrr'],['Piano hip hop tune (rami99)','piano_hip_hop']];
 const ONE='bags bodyfall_1 box_fall_1 brake_squeal_1 car_door_close_1 car_door_open_1 cash_pick_1 crash_clank_1 crash_clank_2 crash_glass_1 crash_glass_2 crash_heavy_1 crash_heavy_2 crash_light_1 crash_light_2 crash_light_3 crash_rail eng_start_1 gear_shift_1 gear_shift_2 grunt_1 grunt_2 grunt_3 grunt_heavy_1 horn_car_1 horn_car_2 horn_car_3 horn_car_4 horn_hold horn_truck impact_wood_1 impact_wood_2 land_1 pole pops sign splash step_asp_r_1 step_asp_r_2 step_asp_r_3 step_asp_w_1 step_asp_w_2 step_asp_w_3 step_asp_w_4 step_grass_w_1 step_grass_w_2 step_grass_w_3 thump tire_screech_1 tire_screech_2 trashcan_1 trashcan_2 wood'.split(' ');
 // punches, guns, voices, food: loaded after the street sounds. name:count
@@ -17,7 +17,8 @@ export class Sound{
   const nz=(f,q,type)=>{const s=C.createBufferSource();s.buffer=nb;s.loop=true;const F=C.createBiquadFilter();F.type=type;F.frequency.value=f;F.Q.value=q;const g=C.createGain();g.gain.value=0;s.connect(F).connect(g).connect(this.out);s.start(0,Math.random());return{F,g}};
   this.wind=nz(500,.4,'bandpass');this.road=nz(170,.6,'lowpass');this.hiss=nz(3200,.4,'bandpass');this.nit=nz(2600,.8,'bandpass');this.rumble=nz(70,2,'lowpass');
   const w=this.whis={o:C.createOscillator(),g:C.createGain()};w.o.type='sine';w.g.gain.value=0;w.o.connect(w.g).connect(this.out);w.o.start();
-  const get=async f=>{if(this.buf[f])return;try{this.buf[f]=await C.decodeAudioData(await(await fetch(`assets/audio/${f}.mp3`)).arrayBuffer())}catch(e){console.warn('sound',f,e.message)}};
+  const load=async f=>{const r=await fetch(`assets/audio/${f}.mp3`);if(!r.ok)throw Error(r.status);return r.arrayBuffer()};
+  const get=async f=>{if(this.buf[f])return;try{const q=PACK[f];this.buf[f]=await C.decodeAudioData(q?(await(this.pack??=load('pack'))).slice(q[0],q[0]+q[1]):await load(f))}catch(e){console.warn('sound',f,e.message)}};
   this.get=get;this.ok=true;await C.resume();
   Promise.all([...ONE.map(f=>get('fx/'+f)),...LOOP.map(async f=>{await get('fx/'+f);if(this.buf['fx/'+f])this.buf['fx/'+f]=loopable(C,this.buf['fx/'+f],.14)})]).then(async()=>{const L=[...ENG.map(f=>'eng/'+f),...SET.flatMap(([n,c])=>Array.from({length:+c},(_,i)=>'fx/'+n+'_'+(i+1)))];for(let i=0;i<L.length;i+=12)await Promise.all(L.slice(i,i+12).map(get));this.full=true})}
  hit(name,o){const n=SET.find(x=>x[0]===name);return this.any(name+'_',+n[1],o)}
