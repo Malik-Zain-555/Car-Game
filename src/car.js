@@ -33,7 +33,7 @@ export class CarView{
 // ---- physics ----------------------------------------------------------------
 const G=9.81,S0={},S1={};
 export class Car{
- constructor(id,M,up=0){const s=this.s=spec(id)||{kw:210,kg:1700,top:240,gears:6,red:6200,d:'r',g:1.12,snd:['v8',.85]};this.id=id;this.M=M;const tune=1+up*.11;this.kw=s.kw*tune;this.mass=s.kg;this.grip=s.g*(1+up*.035);const wz=M.wheels;this.a=Math.abs(wz[0].z);this.b=Math.abs(wz[2].z);this.L=this.a+this.b;this.r=M.r;this.hw=Math.min(1.05,M.half[0]);this.hl=M.half[2];this.I=this.mass*(this.L*this.L*.27+.45);
+ constructor(id,M,up=0){const s=this.s=spec(id)||{kw:210,kg:1700,top:240,gears:6,red:6200,d:'r',g:1.12};this.id=id;this.M=M;const tune=1+up*.11;this.kw=s.kw*tune;this.mass=s.kg;this.grip=s.g*(1+up*.035);const wz=M.wheels;this.a=Math.abs(wz[0].z);this.b=Math.abs(wz[2].z);this.L=this.a+this.b;this.r=M.r;this.hw=Math.min(1.05,M.half[0]);this.hl=M.half[2];this.I=this.mass*(this.L*this.L*.27+.45);
   this.top=s.top/3.6*(1+up*.03);const g1=s.d==='a'?3.3:3.6,n=s.gears;this.ratios=[];for(let i=0;i<n;i++)this.ratios.push(Math.pow(g1,1-i/(n-1)));const wr=s.red*Math.PI/30;this.fin=wr*this.r/(this.top*1.04);this.drag=0;const P=this.kw*1000*.86;this.cd=Math.max(.25,(P/this.top-this.mass*G*.013)/(this.top*this.top));
   this.circ=[-1,0,1].map(k=>k*(this.hl-this.hw*.95));this.reset(0,0,0,0)}
  reset(x,y,z,yaw){Object.assign(this,{x,y,z,yaw,vx:0,vz:0,vy:0,w:0,steer:0,gear:1,rpm:900,thr:0,bk:0,hb:0,brk:false,bp:0,br:0,by:0,vbp:0,vbr:0,vby:0,gp:0,gr:0,wv:0,air:false,slip:0,v:0,vl:0,shift:0,ax:0,ay:0,hit:0,boost:0,nit:this.nit??1,stuck:0,surf:0,skidF:0,at:0,kF:undefined,ramp:null});this.gy=undefined}
