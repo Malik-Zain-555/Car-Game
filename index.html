@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Chakkar: open-world driving</title>
-<meta name="claude:search" content="A 3D open-world driving game in the browser. Drive real cars through real street maps of Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo, a desert, a race track and a stunt park. Races, story jobs, taxi, police stars, walking, stunts, seasons and playing with friends. Similar to Forza Horizon or Need for Speed.">
+<meta name="claude:search" content="A 3D open-world driving game in the browser. Drive real cars through real street maps of Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo, a desert, a race track and a stunt park. A 61-mission story, side missions, motorbikes, fighting, shops, clothes, races, taxi, police stars, walking, stunts, seasons and playing with friends. Similar to Forza Horizon or Need for Speed.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="src/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
@@ -12,8 +12,8 @@
  <canvas id="mini" width="440" height="440" aria-label="Map"></canvas>
  <div id="dash"><canvas id="tacho" width="480" height="480"></canvas><div id="spd"><b>0</b><span>km/h</span></div><div id="gear">N</div><i id="nit"><u></u></i><i id="hp" hidden><u></u></i></div>
  <div id="race" hidden><div class="pos"><b></b><span></span></div><div class="tm"></div><div class="sub"></div></div>
- <div id="prompt" hidden></div><div id="flash"></div><div id="count"></div><div id="warn" hidden></div><div id="cash"><b></b><span></span><i><u></u></i></div><div id="stars" hidden></div><div id="combo"></div><div id="say"></div><div id="big"></div><div id="job" hidden><b></b><span></span><em></em></div><div id="chat"><div id="chatlog"></div><div id="chatbox" hidden></div></div><div id="tags"></div>
- <div id="touch" hidden><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button><button data-k="brk">Brake</button><button data-k="thr">Gas</button><button data-k="hb">Drift</button><button data-k="nit">Nitro</button><button data-k="exit">Out</button><button data-k="pause">Menu</button></div>
+ <div id="prompt" hidden></div><div id="flash"></div><div id="count"></div><div id="warn" hidden></div><div id="cash"><b></b><span></span><i><u></u></i></div><div id="stars" hidden></div><div id="combo"></div><div id="crimes"></div><div id="aim" hidden></div><div id="body" hidden><div><i id="bh"><u></u></i><i id="ba"><u></u></i><i id="bs"><u></u></i></div><b></b><span></span></div><div id="boss" hidden><b></b><i><u></u></i></div><div id="choose" hidden></div><div id="say"></div><div id="big"></div><div id="job" hidden><b></b><span></span><em></em></div><div id="chat"><div id="chatlog"></div><div id="chatbox" hidden></div></div><div id="tags"></div>
+ <div id="touch" hidden><button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button><button data-k="brk">Brake</button><button data-k="thr">Gas</button><button data-k="hb">Drift</button><button data-k="nit">Nitro</button><button data-k="exit">Out</button><button data-k="fire">Hit</button><button data-k="aim">Aim</button><button data-k="dodge">Dodge</button><button data-k="eat">Eat</button><button data-k="pause">Menu</button></div>
 </div>
 <div id="bigmap" hidden><canvas></canvas></div>
 <div id="menu"></div>
