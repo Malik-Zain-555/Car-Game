@@ -60,7 +60,7 @@ export class Driver{
  constructor(car,view,R,skill,o={}){Object.assign(this,{car,view,R,skill,s:0,lap:0,off:0,wantOff:0,bad:0,done:0,name:o.name||'',police:!!o.police,t:0});if(R)this.setRoute(R)}
  setRoute(R){this.R=R;this.sp=speeds(R,this.car.grip*.8*this.skill*this.skill)}
  think(dt,W,ps,all){const c=this.car,R=this.R,o={},inp={steer:0,thr:0,brk:0,hb:false,nit:false};this.t+=dt;let tx,tz,vt;const P=this.target;
-  if(P){const d=Math.hypot(P.x-c.x,P.z-c.z);this.d=d;if(d<45||!R){const k=Math.min(1,d/30);tx=P.x+P.vx*.45*k;tz=P.z+P.vz*.45*k;const ps=Math.hypot(P.vx,P.vz);vt=ps+(d>12?9:3);if(ps<4&&d<11)vt=d>6.5?2:0}}
+  if(P){const d=Math.hypot(P.x-c.x,P.z-c.z);this.d=d;if(d<45||!R){const k=Math.min(1,d/30);tx=P.x+P.vx*.45*k;tz=P.z+P.vz*.45*k;const ps=Math.hypot(P.vx,P.vz);vt=ps+(d>12?9:3);if(!(P.thr>.15))vt=Math.min(vt,Math.max(0,ps*.85+(d-5.5)*.9));if(ps<4&&d<11)vt=d>6.5?2:0}}
   if(tx===undefined&&R){const[s,d]=track(R,c.x,c.z,this.s);this.s=s;this.dist=d;const look=5+Math.abs(c.v)*.52;const q=at(R,s+look,o);this.off=damp(this.off,this.wantOff,1.4,dt);const lim=Math.max(0,q.w/2-1.5);const of=clamp(this.off,-lim,lim);tx=q.x+q.dz*of;tz=q.z-q.dx*of;vt=this.sp[at(R,s+Math.abs(c.v)*.22,o).i];const mu=1-.22*W.U.wet.value;vt*=Math.sqrt(mu)*(this.police?1.12:1);
    // small catch-up so races stay close
    if(ps!==undefined&&!this.police){const g=ps-(s+this.lap*0);vt*=clamp(1+g*.0011,.87,1.12)}
