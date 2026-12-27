@@ -2,7 +2,7 @@
 // The same picture travels over one of three roads: the room of a shared page, a direct link between
 // browsers (Trystero, WebRTC), or a channel between tabs of one browser, which is used for testing.
 import {Car,CarView,model} from './car.js';
-import {CARS,EXTRA,MAPS,car as spec} from './data.js';
+import {CARS,VEH,EXTRA,MAPS,car as spec} from './data.js';
 import {clamp,wrap,damp,store} from './util.js';
 import {load as vehicle} from './traffic.js';
 import {at} from './route.js';
@@ -51,14 +51,14 @@ class Friend{
  }
  async build(){
   if(this.making||!this.cid||!this.N.G.W)return;this.making=true;this.stale=false;const G=this.N.G,W=G.W,cid=this.cid;
-  try{const M=EXTRA.some(c=>c.id===cid)?await vehicle(cid):await model(CARS.some(c=>c.id===cid)?cid:CARS[0].id,true);
+  try{const M=EXTRA.some(c=>c.id===cid)?await vehicle(cid):await model(VEH.some(c=>c.id===cid)?cid:CARS[0].id,true);
    if(G.W!==W||this.gone||cid!==this.cid)return;
    this.drop();const c=this.car=new Car(cid,M);c.nid=this.nid;c.friend=this;this.view=new CarView(M,{color:this.col||spec(cid)?.col,hq:false});G.scene.add(this.view.g);this.fresh=true}
   catch(e){console.warn('friend car',e.message)}finally{this.making=false}
  }
  state(s,now){if(!Array.isArray(s)||s.length<16)return;const g=(i,a,b)=>num(s[i],a,b);
   this.s={x:g(0,-6000,6000),y:g(1,-200,3000),z:g(2,-6000,6000),yaw:g(3,-1e4,1e4),vx:g(4,-140,140),vz:g(5,-140,140),w:g(6,-9,9),steer:g(7,-1,1),rpm:g(8,0,12000),thr:g(9,0,1),fl:g(10,0,255)|0,gp:g(11,-1.5,1.5),gr:g(12,-3.2,3.2),skid:g(13,0,1),stars:g(14,0,5)|0,dmg:g(15,0,1)};
-  const f=s[16];this.f=Array.isArray(f)?{x:num(f[0],-6000,6000),y:num(f[1],-200,3000),z:num(f[2],-6000,6000),yaw:num(f[3],-1e4,1e4),clip:num(f[4],0,2)|0,v:num(f[5],0,9),tilt:num(f[6],0,1.6)}:null;
+  const f=s[16];this.f=Array.isArray(f)?{x:num(f[0],-6000,6000),y:num(f[1],-200,3000),z:num(f[2],-6000,6000),yaw:num(f[3],-1e4,1e4),clip:num(f[4],0,34)|0,v:num(f[5],0,9),tilt:num(f[6],0,1.6)}:null;
   const r=s[17];this.race=Array.isArray(r)?{id:text(r[0],60),prog:num(r[1],-1e3,1e6),fin:num(r[2],0,1e5),lap:num(r[3],0,99)}:null;if(this.race?.fin)this.done=this.race;this.at=now}
  update(dt,now){const G=this.N.G,s=this.s;const here=G.W&&this.map&&this.map===G.def.id&&s;
   if(!here){if(this.car)this.drop();this.off();return false}
@@ -71,7 +71,7 @@ class Friend{
   c.v=c.vx*Math.sin(c.yaw)+c.vz*Math.cos(c.yaw);c.wv=c.v;c.skidF=s.skid;c.surf=G.W.surface(c.x,c.z,SF).k;c.dmg=s.dmg;c.hit=0;c.kerb=0;c.scr=0;c.land=0;c.shifted=0;
   this.view.sync(c,c.empty?0:G.env.night,G.t,dt);
   const f=this.f,L=G.people?.extra;if(f&&L){const w=this.walker??={hw:.3};if(!L.includes(w)){L.push(w);w.x=f.x;w.z=f.z;w.y=f.y;w.yaw=f.yaw;w.id=/^(fe)?male_[a-z0-9_]+$/.test(this.hero)?this.hero:G.save.hero;G.people.crowd.load([w.id])}
-   w.x=damp(w.x,f.x+Math.sin(f.yaw)*f.v*age,10,dt);w.z=damp(w.z,f.z+Math.cos(f.yaw)*f.v*age,10,dt);w.y=damp(w.y,f.y,12,dt);w.yaw+=wrap(f.yaw-w.yaw)*k;w.clip=f.clip;w.rate=f.clip?Math.max(.5,f.v/(f.clip===2?2.9:1)):1;w.tilt=f.tilt;w.ta=w.yaw}else this.off();
+   w.x=damp(w.x,f.x+Math.sin(f.yaw)*f.v*age,10,dt);w.z=damp(w.z,f.z+Math.cos(f.yaw)*f.v*age,10,dt);w.y=damp(w.y,f.y,12,dt);w.yaw+=wrap(f.yaw-w.yaw)*k;w.clip=f.clip;w.rate=f.clip===1||f.clip===2?Math.max(.5,f.v/(f.clip===2?2.9:1)):1;w.tilt=f.tilt;w.ta=w.yaw}else this.off();
   return true}
  off(){const L=this.N.G.people?.extra,i=this.walker&&L?L.indexOf(this.walker):-1;if(i>=0)L.splice(i,1)}
  drop(){this.view?.dispose();this.view=null;this.car=null}

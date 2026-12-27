@@ -25,6 +25,18 @@ export const CARS=[
 {id:'bugatti-chiron',name:'Bugatti Chiron',year:2021,kw:1103,kg:1995,top:420,gears:7,red:6900,d:'a',g:1.42,price:450000,col:'#7aa3c7',cls:'X'},
 {id:'koenigsegg-jesko',name:'Koenigsegg Jesko',year:2020,kw:955,kg:1420,top:445,gears:9,red:8500,d:'r',g:1.5,price:600000,col:null,cls:'X'},
 ];
+// Two wheels. bike = where the rider sits [height, along the bike] and how: ride upright, sport crouched, scoot feet together. Weights include a rider.
+export const BIKES=[
+{id:'honda-cd70',name:'Honda CD 70',year:1990,kw:4.6,kg:150,top:88,gears:4,red:8500,d:'r',g:.92,price:900,col:null,cls:'70 cc',bike:[.79,-.24,'ride']},
+{id:'vespa',name:'Vespa 150',year:1962,kw:6.5,kg:175,top:95,gears:4,red:6500,d:'r',g:.9,price:1800,col:null,cls:'150 cc',bike:[.8,-.27,'scoot']},
+{id:'honda-cg125',name:'Honda CG 125',year:1992,kw:8.4,kg:168,top:112,gears:5,red:9000,d:'r',g:.95,price:1600,col:null,cls:'125 cc',bike:[.86,-.2,'ride']},
+{id:'bajaj-pulsar',name:'Bajaj Pulsar 135',year:2010,kw:10,kg:188,top:118,gears:5,red:9500,d:'r',g:1,price:2600,col:null,cls:'135 cc',bike:[.86,-.2,'ride']},
+{id:'yamaha-fz16',name:'Yamaha FZ16',year:2009,kw:10.6,kg:200,top:122,gears:5,red:9000,d:'r',g:1.04,price:3200,col:null,cls:'153 cc',bike:[.79,-.26,'ride']},
+{id:'honda-bros',name:'Honda Bros 150',year:2003,kw:10.4,kg:186,top:118,gears:5,red:8500,d:'r',g:.98,price:3600,col:'#b3121d',cls:'150 cc',off:1,bike:[.84,-.25,'ride']},
+{id:'harley-el',name:'Harley-Davidson EL',year:1936,kw:32,kg:335,top:155,gears:4,red:5000,d:'r',g:.95,price:14000,col:null,cls:'1000 cc',bike:[.82,-.27,'ride']},
+{id:'honda-cb750',name:'Honda CB 750 Four',year:1970,kw:50,kg:290,top:200,gears:5,red:8500,d:'r',g:1.02,price:12000,col:'#d8b21c',cls:'750 cc',bike:[.86,-.22,'ride']},
+{id:'honda-cb500x',name:'Honda CB500X',year:2019,kw:36,kg:270,top:182,gears:6,red:8600,d:'r',g:1.12,price:16000,col:'#a80a0a',cls:'500 cc',off:1,bike:[.83,-.26,'ride']},
+{id:'kawasaki-zx6r',name:'Kawasaki Ninja ZX-6R',year:2019,kw:95,kg:268,top:262,gears:6,red:15500,d:'r',g:1.3,price:34000,col:null,cls:'636 cc',bike:[.82,-.2,'sport']}];
 // vehicles that are only found in traffic
 export const EXTRA=[
 {id:'rickshaw',name:'Auto rickshaw',kw:9,kg:430,top:75,gears:4,red:5600,d:'r',g:.8,col:'#1f7a3d',cls:'D'},
@@ -32,7 +44,8 @@ export const EXTRA=[
 {id:'bus',name:'Double-decker bus',kw:170,kg:9000,top:105,gears:6,red:2600,d:'r',g:.76,col:'#b3121d',cls:'D'},
 {id:'toyota-camry',name:'Toyota Camry',kw:150,kg:1550,top:215,gears:6,red:6400,d:'f',g:1,col:'#e9a800',cls:'C'},
 {id:'kia-sportage',name:'Kia Sportage',kw:135,kg:1600,top:200,gears:6,red:6200,d:'f',g:.98,col:'#8b9095',cls:'C'}];
-export const car=id=>CARS.find(c=>c.id===id)||EXTRA.find(c=>c.id===id);
+export const car=id=>CARS.find(c=>c.id===id)||BIKES.find(c=>c.id===id)||EXTRA.find(c=>c.id===id);
+export const VEH=[...CARS,...BIKES];
 export const PAINTS=['#f1f1ef','#0b0c0e','#8d949b','#a80a0a','#e2510a','#e0b400','#1b6b3a','#0d2fae','#4fa9dc','#3a1572','#7d1020','#b98a3c'];
 // Maps: left = traffic keeps left; base = what lies between the buildings; tr = traffic mix; pal = wall tints; walls = texture layers to use
 const PK=['#e8dcc6','#d9c3a0','#cfd3cf','#e6cfc0','#c9b79a','#dfe3df','#d8b48c','#b9c4b4'];

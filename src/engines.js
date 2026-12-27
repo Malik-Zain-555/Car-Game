@@ -30,12 +30,14 @@ export const VOICE={
 // two wheels
 'honda-cd70':{L:[['honda70',2885,1]],eq:[lo(-8,160),pk(700,5),pk(2100,4)],one:1},
 'honda-cg125':{L:[['b_scooter-honda',3000,1]],eq:[lo(-1),pk(420,4),hi(1)],one:1},
-'yamaha-ybr125':{L:[['b_engine-idle',3000,.9],['b_engine-pull-low',4400,.75]],eq:[lo(-3),pk(900,3)],one:1},
+'yamaha-fz16':{L:[['b_engine-idle',3000,.9],['b_engine-pull-low',4400,.75]],eq:[lo(-3),pk(900,3)],one:1},
 'bajaj-pulsar':{L:[['b_engine-low',3000,.9],['b_engine-mid',4600,.8],['b_engine-high',6600,.75]],eq:[pk(560,4)],one:1},
-'enfield-bullet':{L:[['i1_idle',1692,1.1],['b_engine-pull-high',3400,.8]],eq:[lo(8,130),pk(180,4),hi(-4)],one:1,pop:.5},
+'harley-el':{L:[['i1_idle',1692,1.1],['b_engine-pull-high',3400,.8]],eq:[lo(8,130),pk(180,4),hi(-4)],one:1,pop:.5},
 'vespa':{L:[['b_scooter-vespa',3000,1]],eq:[lo(-5),pk(1300,4)],one:1},
-'superbike':{L:[['v4_idle',1973,.8],['../fx/eng_moto_low',3200,.9],['i4hi_hi',7317,1]],eq:[pk(1700,4),hi(4)],pop:.7},
-'adventure':{L:[['g_moto_idle',1340,1],['g_moto_mid',3790,1],['g_moto_high',4570,.9]],eq:[lo(3)],pop:.5},
+'kawasaki-zx6r':{L:[['v4_idle',1973,.8],['../fx/eng_moto_low',3200,.9],['i4hi_hi',7317,1]],eq:[pk(1700,4),hi(4)],pop:.7},
+'honda-cb500x':{L:[['g_moto_idle',1340,1],['g_moto_mid',3790,1],['g_moto_high',4570,.9]],eq:[lo(3)],pop:.5},
+'honda-bros':{L:[['b_engine-idle',3000,.9],['b_engine-pull-high',3900,.9]],eq:[lo(3),pk(330,4)],one:1,pop:.3},
+'honda-cb750':{L:[['g_i4_idle',1540,.9],['../fx/eng_moto_low',3200,.9],['g_i4_high',5720,.8]],eq:[lo(3),pk(300,3)],pop:.4},
 // traffic
 'rickshaw':{L:[['b_scooter-kinetic',3000,1]],eq:[lo(-4),pk(500,5)],one:1},
 'truck':{L:[['d6big_idle',700,1],['g_diesel_mid',1500,.9],['d6big_rev',1752,1]],eq:[lo(4)]},
