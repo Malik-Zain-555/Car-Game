@@ -1,0 +1,379 @@
+@places
+kiln chakwal -1250 900
+dera chakwal -900 640
+home chakwal -1180 760
+grave chakwal -760 980
+mandi chakwal -150 180
+kaka chakwal 260 -120
+bypass chakwal 900 -700
+adda chakwal 60 420
+talagang chakwal -1500 -300
+haveli lahore 300 -250
+anarkali lahore -350 200
+godown lahore 900 700
+ravi lahore -900 -800
+station lahore 600 -600
+mill faisalabad 500 450
+clock faisalabad 0 0
+colony faisalabad -700 500
+court islamabad 200 200
+f10 islamabad -900 300
+margalla islamabad -200 -1500
+port karachi -600 700
+saddar karachi 100 -100
+clifton karachi 300 900
+camp dubai 700 600
+marina dubai -500 -300
+airport dubai 300 -700
+strand london 100 0
+docks london 700 300
+rive paris 0 200
+atelier paris -500 -300
+clinic newyork 100 300
+pier newyork -300 700
+shibuya tokyo 0 0
+yard tokyo 600 500
+baltit hunza 0 0
+pass hunza 500 -900
+@cast
+me|Billa|male_adult_17|top=#6d6a60 low=#5d594d kameez=1
+amma|Amma|female_adult_06|top=#8d8371 low=#a39678 scarf=#e9e4d8 kameez=1
+kaka|Kaka|gardener_male_01|top=#3b4a5c low=#3b4a5c kameez=1
+munshi|Munshi Siddique|male_adult_15|
+rustam|Malik Rustam|male_adult_03|top=#ece7da low=#ece7da kameez=1 hat=pagri
+nusrat|Begum Nusrat|business_female_04|desi=1
+warraich|Inspector Warraich|police_male_03|
+seth|Seth Habib|business_male_04|
+zoya|Zoya|female_adult_08|desi=1
+noor|Ustad Noor|male_adult_05|top=#5b5a52 low=#5b5a52 kameez=1 hat=pakol
+yusuf|Yusuf|male_adult_19|
+harry|Mr Harrow|business_male_02|
+claire|Claire|female_adult_04|
+voss|Dr Voss|medical_male_03|
+kenji|Kenji|business_male_05|
+sameer|Sameer|male_adult_07|top=#23303d low=#23303d kameez=1
+worker|Labourer|male_adult_06|top=#8f8a7c low=#5b5a52 kameez=1
+widow|Rukhsana|female_adult_06|top=#5a2a2a low=#3a3230 scarf=#2b2b30 kameez=1
+@mission 1 | Fajr | chakwal | 0 | 0
+note Your father died in the night. He owed the brick kiln Rs 400,000.
+scene grave amma:nervous worker:listensad
+amma: BeTaa... miTTee Daal do. Us ne bahut intezaar kiyaa hai. | Son... put the earth on him. He has waited long enough.
+me: Paintees saal eenTeN banaaeeN us ne. Aur kafan udhaar kaa. | Thirty-five years he made bricks. And his shroud is on credit.
+amma: Tumhaaraa bhaaee hotaa, to... | If your brother were here...
+me: Sameer naheeN hai, ammaa. MaiN hooN. | Sameer is not here, Amma. I am.
+amma: Munshee aayaa thaa. Janaaze se pehle. Kehtaa hai, qarzaa martaa naheeN. | The clerk came. Before the funeral. He says a debt does not die.
+go kiln Walk to the brick kiln. The clerk wants to see you
+scene kiln munshi:talkrelax worker:worktable
+munshi: Aa gae? Achhaa hai. Baap kaa afsos hai mujhe. Ab hisaab suno. | You came? Good. I am sorry about your father. Now listen to the account.
+munshi: Chaar laakh. Soodh alag. Aaj se, voh angooThaa tumhaaraa hai. | Four hundred thousand. Interest separate. From today, that thumbprint is yours.
+me: MaiN ne koee qarzaa naheeN liyaa. | I never borrowed anything.
+munshi: Tum ne janam liyaa hai naa? Bas. Vohee kaafee hai. | You were born, weren't you? That is enough.
+carry kiln 3 Carry the fired bricks to the cart
+pay 300 A day's wage, after the clerk took his share
+me: Teen sau rupae. Ek din kee qeemat. | Three hundred rupees. The price of one day.
+@mission 2 | One man's bread | chakwal | 1 | 900
+go mandi Go to the vegetable market. Kaka said there is work
+scene mandi kaka:talk2
+kaka: Billaa! Yaar... sunaa abbaa kaa. MaiN aa naheeN sakaa. UstaaD ne chhuTTee naheeN dee. | Billa! Man... I heard about your father. I could not come. The boss gave no leave.
+me: ChhoRo. Kaam hai koee? | Forget it. Is there any work?
+kaka: Hai. SevanTee kaa. MunDee se saamaan uThaao, teen dukaanoN par phenko. Poochhnaa mat kyaa hai. | There is. On the CD 70. Pick up from the market, drop at three shops. Don't ask what it is.
+me: Kyaa hai? | What is it?
+kaka: TamaaTar hai, yaar! Har cheez film thoRee hotee hai. | It's tomatoes, man! Not everything is a movie.
+car honda-cd70 mandi
+drive adda Deliver the first sack at the bus stand 150
+drive kaka Deliver the second sack near Kaka's workshop 150
+drive bypass Deliver the last one on the bypass 170
+say
+kaka: ShaabaaSh! Suno, baaik rakh lo. Jab tak zindaa ho, tumhaaree. | Well done! Listen, keep the bike. As long as you live, it is yours.
+keepcar
+@mission 3 | Interest | chakwal | 2 | 2500
+go home Go home. Your mother is not answering the phone
+scene home amma:cower munshi:angry
+munshi: Budhiyaa, zevar kahaaN hai? Hafte kaa soodh do, varnaa charpaaee bhee jaae gee. | Old woman, where is the jewellery? Pay the week's interest or the bed goes too.
+me: Munshee. Ammaa se door haTo. | Clerk. Get away from my mother.
+munshi: Oho. Mazdoor bolne lagaa. Samjhaao ise. Haath mat toRnaa, haath meraa hai. | Oh. The labourer speaks. Teach him. Don't break his hands. The hands are mine.
+fight home 3 fist Beat the clerk's men
+scene home amma:talksad
+amma: Kyaa kiyaa tum ne? Voh vaapas aaeN ge. Voh hameshaa vaapas aate haiN. | What have you done? They will come back. They always come back.
+me: Aane do. | Let them.
+amma: Sameer bhee yahee kehtaa thaa. | Sameer used to say that too.
+@mission 4 | The night load | chakwal | 3 | 6000
+go kaka See Kaka at the workshop
+scene kaka kaka:talknerv
+kaka: Raat kaa kaam hai. Chhe hazaar. Kairee Dabbaa, talaagang tak. | There is a night job. Six thousand. A Carry van, up to Talagang.
+me: Chhe hazaar? TamaaTar ke? | Six thousand? For tomatoes?
+kaka: Peechhe mat dekhnaa. Bas. Peechhe mat dekhnaa, Billaa. | Don't look in the back. That's all. Don't look in the back, Billa.
+hour 22
+car suzuki-carry kaka
+drive talagang Drive the van to the Talagang road. Keep it smooth 0
+say
+worker: Bhaaee... paanee hai? Koee paanee de do. | Brother... is there water? Somebody give us water.
+me: Kaun hai peechhe? | Who is in the back?
+worker: Das aadmee haiN. IraaN, phir turkee, phir yooraap. Agent ne kahaa thaa bas aaTh din. | Ten men. Iran, then Turkey, then Europe. The agent said only eight days.
+scene talagang rustam:fold munshi:listen
+rustam: Achhee gaaRee chalaate ho. Khaamosh bhee ho. Donon cheezeN kam miltee haiN. | You drive well. You are quiet too. Those two rarely come together.
+me: Ye log mar jaaeN ge, Malik saahib. | These people will die, Malik sahib.
+rustam: Kuchh mareN ge. Baaqee paise bhejeN ge. Yahee dunyaa hai, puttar. | Some will die. The rest will send money. That is the world, son.
+rustam: Tumhaaraa bhaaee bhee isee gaaRee meN gayaa thaa. | Your brother left in this same van.
+@mission 5 | What Kaka saw | chakwal | 4 | 0
+go kaka Kaka is not picking up. Go to the workshop
+scene kaka kaka:kneel
+kaka: Billaa... maiN ne registar dekhaa. Naam the. Sab ke naam. Aur aage... qeemat. | Billa... I saw the register. There were names. Everyone's names. And next to them... a price.
+me: Kaun saa registar? Kaka, uTho. Khoon... | What register? Kaka, get up. The blood...
+kaka: Sameer kaa naam bhee hai. Lekin... bechne vaaloN meN. | Sameer's name is there too. But... on the side of the sellers.
+kaka: Baaik... baaik theek chaltee hai naa? | The bike... it runs well, doesn't it?
+me: Haan yaar. BaRee achhee chaltee hai. Kaka? ...Kaka? | Yes, man. It runs beautifully. Kaka? ...Kaka?
+give pistol 24
+chase bypass talagang toyota-hilux Stop the killers before they get away
+note Kaka was buried next to your father. Nobody came to ask who killed him.
+@mission 6 | The register | chakwal | 5 | 12000
+hour 23
+go dera Find the register in Malik Rustam's guest house
+fight dera 5 pistol Get past the guards
+scene dera munshi:cower
+munshi: Mat maaro! MaiN to sirf likhtaa hooN. Hisaab... bas hisaab likhtaa hooN. | Don't kill me! I only write. The account... I only write the account.
+me: Sameer kaa naam kis ne likhaa? | Who wrote Sameer's name?
+munshi: Us ne Kud likhaa. Apne haath se. Aur tumhaare baap ke qarze par... angooThaa bhee us kaa hai. | He wrote it himself. With his own hand. And on your father's debt... the thumbprint is his.
+choice The clerk has seen your face | Shoot him:kill munshi | Let him run:spare munshi
+heat 90
+lose Get away from the police
+say
+me: Ammaa, daravaaza band rakhnaa. MaiN laahaur jaa rahaa hooN. | Amma, keep the door locked. I am going to Lahore.
+amma: Tum bhee? | You too?
+@mission 7 | Nobody in Lahore | lahore | 6 | 4000
+go station Travel to Lahore and find work. Take the highway east
+scene station nusrat:fold
+nusrat: Joote chakvaal ke, bandooq kisee aur kee. Tum Rustam ke aadmee ho, yaa us ke dushman? | Shoes from Chakwal, somebody else's gun. Are you Rustam's man, or his enemy?
+me: MaiN kisee kaa aadmee naheeN. | I am nobody's man.
+nusrat: Sab yahee kehte haiN. Phir bhook lagtee hai. Mere liye chandaa ikaTThaa karo. Sheher seekh jaao ge. | They all say that. Then they get hungry. Collect for me. You will learn the city.
+go anarkali Collect from the shop in Anarkali
+scene anarkali widow:nervous
+widow: BeTaa, shohar ke baad ye dukaan hee hai. Agle hafte... sirf agle hafte. | Son, since my husband died this shop is all I have. Next week... only next week.
+me: Begam saahib intezaar naheeN karteeN. | Madam does not wait.
+choice She has half of it | Take everything:hard widow | Pay the rest yourself:kind widow
+go haveli Bring the money to Begum Nusrat
+@mission 8 | Borrowed wheels | lahore | 7 | 15000
+scene haveli nusrat:talk
+nusrat: Ek vazeer ke beTe ko meree baat samajh naheeN aaee. Us kee gaaRee le aao. Phir samajh jaae gaa. | A minister's son did not understand me. Bring his car. Then he will.
+car honda-civic ravi locked
+drive godown Take the Civic to the warehouse. Lose anyone behind you 0
+heat 50
+lose Shake off the police
+scene godown nusrat:clap
+nusrat: Ek khaRoch bhee naheeN. Tumhaare haath haiN yaa ibaadat? | Not one scratch. Are those hands, or a prayer?
+@mission 9 | A clean uniform | lahore | 8 | 20000
+go anarkali Meet the inspector
+scene anarkali warraich:fold
+warraich: Billaa Aavaan. Chakvaal. Teen laasheN. Achhee tasveer hai tumhaaree. | Billa Awan. Chakwal. Three bodies. It is a good photograph of you.
+me: Kitne? | How much?
+warraich: Paise? Naheen beTaa. Mujhe ek gaaRee rukvaanee hai. Us meN sach likhaa hai, aur sach mujhe pasand naheeN. | Money? No, son. I need a car stopped. There is truth inside it, and I do not like the truth.
+chase ravi station toyota-corolla Stop the Corolla. Do not kill the driver
+scene station zoya:nervous
+zoya: Maaro ge? To maaro. Kaapee duniyaa ke chaar aur logoN ke paas hai. | Will you kill me? Then do it. Four other people have a copy.
+me: Kis cheez kee kaapee? | A copy of what?
+zoya: Jahaaz. Kanteenar. Aur us ke andar marne vaaloN kee lisT. Sameer Aavaan ne bhejee thee. | A ship. A container. And the list of those who died inside it. Sameer Awan sent it.
+choice Warraich is waiting for her files | Give her up:sell zoya | Hide her:save zoya
+@mission 10 | Warehouse | lahore | 9 | 45000
+go godown Nusrat called everyone to the warehouse
+scene godown nusrat:talk3 warraich:listen
+nusrat: Rustam ke aadmee aaj raat yahaaN aa rahe haiN. Aur kisee ne unheN bataayaa hai ke kahaaN. | Rustam's men are coming here tonight. And somebody told them where.
+warraich: Mujhe mat dekho. Mujhe to donon taraf se paise milte haiN. | Don't look at me. I am paid by both sides.
+give smg 90
+fight godown 8 pistol Hold the warehouse
+scene godown nusrat:talksad
+nusrat: Aaj tum ne mujhe bachaayaa. Kal tumheN is par afsos ho gaa. | Today you saved me. Tomorrow you will regret it.
+house haveli A room above the haveli is yours now. You can sleep and save there
+@mission 11 | Thread | faisalabad | 10 | 40000
+go clock Drive to Faisalabad and meet the mill owner at the clock tower
+scene clock seth:talkrelax
+seth: Dekho, maiN sharreef aadmee hooN. Paanch hazaar log mere haaN kaam karte haiN. | Look, I am a respectable man. Five thousand people work for me.
+seth: Un meN se paanch bolne lage haiN. Mujhe... Kaamoshee chaahiye. | Five of them have started to talk. I need... silence.
+go colony Find the union man in the workers' colony
+scene colony worker:talk widow:listensad
+worker: Meree baazoo masheen le gaee. SeTh ne kahaa, chhuTTee samajh lo. | The machine took my arm. The boss said, think of it as a holiday.
+me: Mujhe tumheN chup karaane bhejaa hai. | They sent me to shut you up.
+worker: To phir maaro bhaaee. Aadhaa kaam to masheen kar chukee hai. | Then hit me, brother. The machine already did half the job.
+choice The strike is tomorrow | Break him:hard strike | Turn on the mill's guards:kind strike
+fight mill 6 bat Settle it at the mill gate
+@mission 12 | Witness | islamabad | 11 | 60000
+go court Drive to Islamabad. The witness is at the court
+scene court zoya:talknerv
+zoya: Agar maiN kal tak zindaa rahee, to vazeer jaae gaa. Agar naheeN... to tum likh denaa. | If I live until tomorrow, the minister falls. If not... then you write it.
+me: Mujhe likhnaa naheeN aataa. | I do not know how to write.
+zoya: To yaad rakhnaa. | Then remember it.
+car toyota-corolla court
+with zoya
+drive margalla Drive her up to the Margalla hills. They are following you 0 chase 2
+say
+zoya: Tumhaare bhaaee se baat huee thee. Voh ro rahaa thaa. Phir us ne kahaa, keemat baRh gaee hai. | I spoke with your brother. He was crying. Then he said, the price has gone up.
+fight margalla 5 rifle Protect Zoya
+drop zoya
+scene margalla zoya:talksad
+zoya: Voh karaachee meN naheeN hai, Billaa. Lekin rastaa vaheeN se jaataa hai. | He is not in Karachi, Billa. But the road goes through there.
+@mission 13 | Container | karachi | 12 | 80000
+go port Drive to Karachi port
+scene port noor:talk
+noor: Idhar roz jahaaz aataa hai, roz jaataa hai. Kanteenar bolte naheeN. MaiN bhee naheeN boltaa. | Every day a ship comes, a ship goes. Containers do not talk. I do not talk either.
+me: Bees hazaar meN bhee naheeN? | Not even for twenty thousand?
+noor: Bees hazaar meN... thoRaa khaansooN gaa. | For twenty thousand... I will cough a little.
+fight port 7 smg Search the container yard
+scene port noor:listensad
+noor: Is Dabbe meN satraah aadmee the. Garmee thee. Aakhir meN sirf ek kee aavaaz aatee thee. Tumhaare bhaaee kaa naam le rahaa thaa. | There were seventeen men in this box. It was hot. At the end only one voice was left. It was saying your brother's name.
+me: Madad ke liye? | For help?
+noor: Naheen. Gaalee de rahaa thaa. | No. He was cursing him.
+@mission 14 | The bridge | dubai | 13 | 100000
+go camp Take the sea bridge to Dubai and find the labour camp
+scene camp yusuf:talk worker:listensad
+yusuf:ar: جوازات السفر عندي. الكل يعمل حتى يدفع. | I hold the passports. Everyone works until they pay.
+worker: BaaeeS mahine se tankhvaah naheeN milee, bhaaee. Paasport is ke paas hai. | No salary for twenty-two months, brother. He has the passports.
+me: Paasport do. Sab ke. | Give me the passports. All of them.
+yusuf:ar: ومن أنت؟ | And who are you?
+me: Aglaa qarzdaar. | The next man in debt.
+fight camp 7 pistol Take back the passports
+car mercedes-gclass camp
+drive marina Take Yusuf's car to the marina 0
+scene marina yusuf:cower
+yusuf:ar: سمير؟ سمير ليس ضحية. سمير هو الوكيل. | Sameer? Sameer is not a victim. Sameer is the agent.
+yusuf:ar: هو في لندن الآن. يسمونه الحاج. | He is in London now. They call him the Haji.
+@mission 15 | Clean money | london | 14 | 120000
+go strand Cross the bridge to London
+scene strand harry:talkrelax
+harry:en: You must be the brother. You have his eyes. Rather less expensive shoes. | You must be the brother. You have his eyes. Rather less expensive shoes.
+me: Sameer kahaaN hai? | Where is Sameer?
+harry:en: I look after money, not people. Money is so much better behaved. | I look after money, not people. Money is so much better behaved.
+harry:en: He bought a kiln, you know. In some village. Paid in full. Families included. | He bought a kiln, you know. In some village. Paid in full. Families included.
+me: Kaun saa gaaoN? | Which village?
+harry:en: I believe you were born there. | I believe you were born there.
+chase strand docks bmw-m4-f82 Harrow is running with the ledger. Stop his car
+heat 130
+lose Lose the London police
+@mission 16 | Papers | paris | 15 | 120000
+go atelier Cross to Paris. The forger made your brother's new name
+scene atelier claire:talk
+claire:fr: Un passeport, c'est facile. Une vie, c'est plus long. | A passport is easy. A life takes longer.
+me: MereN bhaaee ne kyaa naam liyaa? | What name did my brother take?
+claire:fr: Le vôtre. Il a pris votre nom. Pour la police, c'est vous, le passeur. | Yours. He took your name. For the police, the smuggler is you.
+me: ... | ...
+claire:fr: Je suis désolée. Vraiment. Ils sont en bas. | I am sorry. Truly. They are downstairs.
+fight atelier 8 smg Fight your way out
+car vespa atelier
+drive rive Get to the river 120
+@mission 17 | Spare parts | newyork | 16 | 150000
+go clinic Cross to New York. Find the clinic from the ledger
+scene clinic voss:talkrelax
+voss:us: Nobody here was forced. They signed. I have every signature. | Nobody here was forced. They signed. I have every signature.
+me: Un ko paRhnaa aataa thaa? | Could they read?
+voss:us: That isn't a medical question. | That isn't a medical question.
+voss:us: Your brother sends me young men in debt. I send back men without debt. And without a kidney. Everyone goes home. | Your brother sends me young men in debt. I send back men without debt. And without a kidney. Everyone goes home.
+me: Satraah log ghar naheeN gae. | Seventeen people did not go home.
+choice The doctor reaches for the phone | Shoot him:kill voss | Burn the clinic's files:spare voss
+heat 200
+lose Get out of Manhattan
+@mission 18 | The last buyer | tokyo | 17 | 150000
+go shibuya Cross to Tokyo. The money ends here
+scene shibuya kenji:talk
+kenji:ja: 兄さんは昨日ここにいた。もう国へ帰ったよ。 | Your brother was here yesterday. He has gone home.
+me: Ghar? | Home?
+kenji:ja: 金は受け取った。でも、名前は受け取らない。死んだ人の名前だ。 | We took his money. But not his names. They are the names of the dead.
+kenji:ja: 走れ。彼はお母さんの所へ行く。 | Run. He is going to your mother.
+race shibuya yard toyota-supra-mk4 Reach the harbour before Sameer's men 95
+fly chakwal
+@mission 19 | Mother | chakwal | 18 | 0
+go home Go home
+scene home amma:sitc sameer:sitc
+sameer: Aao, Billaa. BaiTho. Ammaa ne chaae banaaee hai. | Come, Billa. Sit. Amma made tea.
+me: Satraah aadmee, Sameer. | Seventeen men, Sameer.
+sameer: Aur teen hazaar pahunch gae. Teen hazaar gharoN meN aaTaa hai. Hisaab kar lo. | And three thousand arrived. Three thousand homes have flour. Do the sum.
+me: Abbaa kaa qarzaa tum ne liyaa thaa. | You took Father's debt.
+sameer: TikaT ke liye. Kisee ko to neeche rehnaa thaa, taake koee oopar jaa sake. | For my ticket. Someone had to stay below, so that someone could climb.
+amma: Bas karo. Donon bas karo. MaiN ne do beTe janam diye the. Do daakoo naheeN. | Stop it. Both of you, stop. I gave birth to two sons. Not two thieves.
+sameer: Rustam aaj mujhe maarnaa chaahtaa hai. Tum chaaho to us kee madad kar lo. Yaa meree. | Rustam wants to kill me today. You can help him. Or me.
+fight kiln 9 rifle Rustam's men are at the kiln. End it
+scene kiln rustam:kneel
+rustam: Tum log samajhte ho maiN maalik hooN? MaiN bhee munshee hooN. Bas... baRee kursee par. | You think I am the master? I am a clerk too. Only... in a bigger chair.
+choice Malik Rustam is on his knees | Shoot him:kill rustam | Give him to Warraich:spare rustam
+@mission 20 | Above the snow | hunza | 19 | 300000
+go baltit Sameer went north. Take the mountain highway to Hunza
+scene baltit nusrat:talk
+nusrat: Voh oopar hai, darre par. Akelaa. Us ne mujhe bhee paise diye the, ke tumheN rok looN. | He is up there, at the pass. Alone. He paid me too, to stop you.
+me: To roko. | Then stop me.
+nusrat: Thak gaee hooN, Billaa. Jaao. | I am tired, Billa. Go.
+fight pass 6 rifle His last guards are on the road
+scene pass sameer:wait
+sameer: YahaaN se saaraa pakistaan neeche hai. Bachpan meN hum eenToN ke Dher par khaRe hote the. Yaad hai? | From here all of Pakistan is below us. As boys we used to stand on the pile of bricks. Remember?
+me: Yaad hai. | I remember.
+sameer: MaiN ne kisee ko naheeN maaraa. MaiN ne sirf darvaazaa kholaa. | I never killed anyone. I only opened the door.
+me: Andar se band thaa, bhaaee. | It was locked from the inside, brother.
+sameer: Registar meree jeb meN hai. Teen hazaar naam. Jo use uThaae gaa, voh maalik hai. | The register is in my pocket. Three thousand names. Whoever picks it up is the master.
+choice It is very quiet up here | Shoot your brother:kill sameer | Let him walk into the snow:spare sameer
+go kiln Go back to the kiln
+hour 5.4
+scene kiln amma:wait worker:wait
+amma: Le aae? | Did you bring it?
+me: Haan. | Yes.
+choice Three thousand debts are in your hand | Burn the register:end burn | Put it in your pocket:end keep
+@barks
+greet|ur|Salaam bhaaee.|Peace, brother.
+greet|ur|Haan jee? Kyaa haal hai?|Yes? How are you?
+greet|ur|Aaj mausam ajeeb hai.|Strange weather today.
+greet|ur|JaanaaN kahaaN hai tumheN?|Where do you need to go?
+greet|ur|Kaam dhoonD rahe ho? Sab dhoonD rahe haiN.|Looking for work? Everyone is.
+greetf|ur|Jee? Aap kaun?|Yes? Who are you?
+greetf|ur|BeTaa, raastaa do.|Son, let me pass.
+greetf|ur|Mehangaaee ne maar Daalaa.|These prices are killing us.
+angry|ur|Abe andhaa hai kyaa?|Are you blind?
+angry|ur|Meree gaaRee! Tujhe maiN chhoRooN gaa naheeN!|My car! I won't let you go!
+angry|ur|Dekh ke chal, oe!|Watch where you are going!
+angryf|ur|Sharm naheeN aatee?|Have you no shame?
+robbed|ur|Gaaree le jaao! Maarnaa mat!|Take the car! Don't hurt me!
+robbed|ur|Oe! Meree gaaRee! Koee roko ise!|Hey! My car! Somebody stop him!
+fear|ur|Bhaago! Us ke paas bandooq hai!|Run! He has a gun!
+fear|ur|Yaa Allaah! Mat maaro!|Oh God! Don't shoot!
+fearf|ur|Bachaao! Koee bachaao!|Help! Somebody help!
+police|ur|Haath oopar! Varnaa golee maar dooN gaa!|Hands up! Or I will shoot!
+police|ur|Ruk jaa! Gaaree se neeche utar!|Stop! Get out of the car!
+foe|ur|Vo rahaa! Maaro ise!|There he is! Get him!
+foe|ur|Zindaa mat chhoRnaa!|Don't leave him alive!
+sell|ur|Aao jee aao! Garam garam!|Come, come! Hot and fresh!
+sell|ur|Kyaa chaahiye, ustaad?|What do you need, boss?
+heal|ur|Seedhe leTo. Dard ho gaa.|Lie straight. It will hurt.
+greet|en|All right, mate?|All right, mate?
+greet|en|Bloody weather.|Bloody weather.
+greet|en|Mind yourself.|Mind yourself.
+angry|en|Oi! Watch it!|Oi! Watch it!
+robbed|en|That's my car! Oi!|That's my car! Oi!
+fear|en|He's got a gun! Run!|He's got a gun! Run!
+police|en|Armed police! Drop it! Now!|Armed police! Drop it! Now!
+sell|en|What can I get you, love?|What can I get you, love?
+greet|us|Hey. How you doing?|Hey. How you doing?
+greet|us|I'm walking here.|I'm walking here.
+greet|us|You lost, buddy?|You lost, buddy?
+angry|us|What is wrong with you, man?|What is wrong with you, man?
+robbed|us|Take it! Just take it!|Take it! Just take it!
+fear|us|Oh my God! He's got a gun!|Oh my God! He's got a gun!
+police|us|Get on the ground! Get on the ground!|Get on the ground! Get on the ground!
+sell|us|Next! What do you want?|Next! What do you want?
+greet|fr|Bonjour, ça va ?|Hello, how are you?
+greet|fr|Excusez-moi, je suis pressé.|Excuse me, I am in a hurry.
+angry|fr|Mais ça va pas, non ?|Are you crazy?
+robbed|fr|Ma voiture ! Au voleur !|My car! Thief!
+fear|fr|Il est armé ! Courez !|He is armed! Run!
+police|fr|Police ! Les mains en l'air !|Police! Hands up!
+sell|fr|Et pour vous, monsieur ?|And for you, sir?
+greet|ar|السلام عليكم.|Peace be upon you.
+greet|ar|كيف حالك يا أخي؟|How are you, brother?
+angry|ar|انتبه يا رجل!|Careful, man!
+robbed|ar|سيارتي! أوقفوه!|My car! Stop him!
+fear|ar|معه سلاح! اهربوا!|He has a gun! Run!
+police|ar|شرطة! ارفع يديك!|Police! Hands up!
+sell|ar|تفضل، ماذا تريد؟|Welcome, what would you like?
+greet|ja|こんにちは。|Hello.
+greet|ja|すみません、急いでいます。|Sorry, I am in a hurry.
+angry|ja|おい！危ないだろ！|Hey! That's dangerous!
+robbed|ja|車が！誰か止めて！|My car! Somebody stop him!
+fear|ja|銃を持ってる！逃げろ！|He has a gun! Run!
+police|ja|警察だ！手を上げろ！|Police! Hands up!
+sell|ja|いらっしゃいませ！|Welcome!
+@endings
+burn| Three thousand names went up with the smoke of the kiln. By spring another man had bought the land. He pays the same three hundred rupees.
+keep| Your mother never spoke to you again. Every morning, before the first prayer, a man with a book walks between the bricks. They call him Malik Billa.

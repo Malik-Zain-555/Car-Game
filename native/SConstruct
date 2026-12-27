@@ -1,0 +1,7 @@
+# scons platform=linux|windows target=template_release  (Windows from Linux: use_mingw=yes)
+import os
+cpp = os.environ.get("GODOT_CPP", "../../eng/godot-cpp")
+env = SConscript(cpp + "/SConstruct")
+env.Append(CPPPATH=["."], CXXFLAGS=["-O3"])
+lib = env.SharedLibrary("../bin/chakkar" + env["suffix"] + env["SHLIBSUFFIX"], ["core.cpp", "register.cpp"])
+Default(lib)

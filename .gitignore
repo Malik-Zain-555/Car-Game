@@ -1,5 +1,15 @@
-node_modules/
-.DS_Store
-Thumbs.db
-__pycache__/
-*.log
+.godot/
+build/
+native/*.os
+native/*.o
+bin/*.tmp
+# pulled out of the .glb files by the engine on first open
+assets/cars/*.webp*
+assets/people/*.webp*
+assets/land/*.webp*
+assets/kits/*.webp*
+assets/anim/*.webp*
+assets/cars/*.png*
+assets/people/*.png*
+assets/land/*.png*
+assets/kits/*.png*
