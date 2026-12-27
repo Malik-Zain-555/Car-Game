@@ -1,5 +1,5 @@
 // Spoken Urdu. Lines sit in files of forty, one file is fetched when a mission needs it, and each line is cut out and played on demand.
-import {CHAR} from './story.js';import {fem} from './combat.js';
+import {CHAR} from './story.js';import {store} from './util.js';import {fem} from './combat.js';
 const KEY={You:'me',Police:'cop',Man:'man',Woman:'woman'};for(const[k,c]of Object.entries(CHAR))KEY[c.n]=k;
 export class Voice{
  constructor(G){this.G=G;this.ix=new Map();this.f={};this.d=new Map();fetch('assets/voice/index.json').then(r=>r.json()).then(L=>{for(const l of L){const a=this.ix.get(l[1]);a?a.push(l):this.ix.set(l[1],[l])}}).catch(()=>{})}
@@ -12,5 +12,8 @@ export class Voice{
  // starts a line and says how long it takes. o.at makes it come from a place on the street
  say(who,t,o={}){const G=this.G,S=G.snd,l=this.find(who,t);if(!l)return null;const p=this.part(l),v=+(G.save.voice??1),R={ur:l[2],secs:p[3]||0};if(!S.ok||!v||!p[2])return R;const n=o.at?0:++this.n||(this.n=1);if(!o.at)this.stop();
   this.clip(l).then(b=>{if(!b||!o.at&&n!==this.n)return;const C=S.ctx,s=C.createBufferSource(),g=C.createGain();s.buffer=b;let gain=v*1.15,pan=0;if(o.at){const h=S.hear(o.at[0],o.at[1],o.max||48);if(!h)return;gain*=.25+h.g;pan=h.pan}g.gain.value=gain;s.connect(g);if(pan&&C.createStereoPanner){const q=C.createStereoPanner();q.pan.value=pan;g.connect(q).connect(S.out)}else g.connect(S.master);s.start();if(!o.at){this.cur=s;S.duck?.(b.duration)}}).catch(()=>{});return R}
+ // people on the street, one at a time
+ shout(w,t,p,gap=4){const G=this.G;if(!p||this.sh>G.t||G.play.scene||G.testing&&!this.ix.size)return;this.sh=G.t+gap;this.say(w,t,{at:[p.x,p.z]})}
+ once(k,w,t){if(store.get('said.'+k,0))return;store.set('said.'+k,1);const n=CHAR[w].n;setTimeout(()=>this.G.W&&!this.G.play.scene&&this.G.ui.say(n,t,0,{w}),2600)}
  stop(){try{this.cur?.stop()}catch{}this.cur=null}
 }

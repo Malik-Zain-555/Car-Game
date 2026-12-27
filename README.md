@@ -23,16 +23,18 @@ Then open http://localhost:8000.
 
 ## What is in it
 
-- **21 maps.** Ten cities and valleys built from real street data: Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo. Eight of them come back in another season: Hunza in snow, Basant kites over Lahore, Karachi in the monsoon, autumn in Islamabad and Paris, snow in New York, cherry blossom in Tokyo, fog in London. Three were made for driving: the Cholistan desert rally with Derawar Fort, Ravi Raceway and the stunt yard.
+- **One connected Pakistan.** Chakwal, Lahore, Islamabad, Faisalabad, Karachi and Hunza are joined by roads: follow a green sign out of one city, drive a shortened motorway or mountain road, and arrive in the next after a short loading screen. Buses run between them too.
+- **27 maps.** Eleven cities and valleys built from real street data: Chakwal, Lahore, Karachi, Islamabad, Faisalabad, Hunza, Dubai, London, Paris, New York and Tokyo. Eight of them come back in another season: Hunza in snow, Basant kites over Lahore, Karachi in the monsoon, autumn in Islamabad and Paris, snow in New York, cherry blossom in Tokyo, fog in London. Three were made for driving: the Cholistan desert rally with Derawar Fort, Ravi Raceway and the stunt yard. The rest are the highways between the cities.
 - **On foot.** Walk, run, jump, dodge, block and fight. Talk to people, or pick a fight and see who fights back. Cricket bat, knife, pistol, submachine gun, shotgun and rifle. Take any car, bike, rickshaw, truck or bus you see.
-- **Characters and clothes.** 44 characters to buy and wear, with dyes, patterns, hats and glasses, changed in the fitting room or at a clothes shop.
+- **Characters and clothes.** 44 characters to buy and wear, with dyes, patterns, hats and glasses, changed at a tailor you walk into.
+- **Shops inside the world.** Buy cars at showrooms, clothes at tailors, food at dhabas, tuning at workshops. Pay for it with taxi fares, food deliveries, cargo between cities, bounties, races, missions, or a shop of your own. The phone (Tab) has work, bank, garage, buses, map and radio.
 - **Food, shops and trouble.** Eat and drink to heal. Clothes, arms, food and general stores, hospitals, cash machines, a workshop that buys stolen cars, and gang hideouts to clear.
 - **Police.** A crime needs a witness who phones it in, or an officer who sees it. Cars are sent one at a time from outside the neighbourhood, and officers get out to arrest you. At five stars there are road blocks and a helicopter. Get out of sight or repaint at a workshop to lose them.
-- **A story in 61 missions** over six acts, with 20 side missions: chases, tails, robberies, bodyguard work, boss fights and more. Also taxi work, golden cups to find, stunt ramps, daily challenges, driver levels, and a skill chain that pays for near misses, drifts, jumps and smashed street furniture.
+- **A story in 61 missions** over six acts, with film scenes before the missions, Urdu speech for every line, an ending you choose, and 20 side missions: chases, tails, robberies, bodyguard work, boss fights and more. Also taxi work, golden cups to find, stunt ramps, daily challenges, driver levels, and a skill chain that pays for near misses, drifts, jumps and smashed street furniture.
 - **Races**: sprints, circuits, time trials, drift runs, police escapes and chai deliveries.
 - **Friends.** Make a private room and share the code, or join the open street of a map. You see each other's cars and people, talk, crash and race together.
 - **10 motorbikes** with riders, from a Honda CD70 and CG125 to a Ninja ZX-6R.
-- **24 real cars** to buy, paint and tune, with bodywork that dents.
+- **24 real cars** to buy, paint and tune, with bodywork that dents and parts that break off.
 - **Recorded sound.** Every car and bike has its own engine recording or its own mix of them, plus tyres, crashes, weapons, voices, horns, sirens and streets.
 - **Picture**: moving clouds and a real sun path, soft shadows, ambient occlusion, reflections on wet roads and water, sun shafts, bloom, motion blur, colour grading, normal and roughness maps, rooms behind windows, light through leaves, rain, snow, falling leaves, dust and lightning.
 
@@ -51,6 +53,7 @@ Then open http://localhost:8000.
 | C, G on foot | Dodge, eat or drink |
 | 1 to 7, wheel | Choose a weapon |
 | C, Q | Camera, look back |
+| Tab | Phone: work, bank, garage, bus, map, radio, camera |
 | M | Big map: click to set a route |
 | Y | Talk to friends |
 | H, N | Horn, next radio station |

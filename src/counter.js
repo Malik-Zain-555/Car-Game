@@ -46,11 +46,12 @@ export class Counter{
  // ---- where the camera stands ----
  cam(dt,C){const G=this.G,p=this.p;if(!p)return false;const f=G.foot,W=G.W;this.a+=dt;let x,y,z,tx,ty,tz,fov=40;const wide=innerWidth/innerHeight>1.1?1:0;
   if(this.kind==='cars'){const M=p.view?.M,l=M?M.half[2]:2.2,a=p.yaw+.55+Math.sin(this.a*.22)*.75,r=l*2.35+1.6;tx=p.cx;tz=p.cz;ty=p.y+.55+(M?M.half[1]*.25:.4);x=tx+Math.sin(a)*r;z=tz+Math.cos(a)*r;y=p.y+1.55;fov=38}
-  else if(this.kind==='clothes'&&f){const a=f.yaw+Math.sin(this.a*.35)*.55,face=this.r>=5;const r=face?1.35:3;tx=f.x;tz=f.z;ty=f.y+(face?1.6:.95);x=tx+Math.sin(a)*r;z=tz+Math.cos(a)*r;y=f.y+(face?1.65:1.25);fov=36}
+  else if(this.kind==='clothes'&&f){if(this.yk!==p){this.yk=p;f.yaw=p.yaw;const w=d=>[-.55,0,.55].filter(q=>G.play.C.clear(f.x,f.z,f.x+Math.sin(f.yaw+d+q)*3.5,f.z+Math.cos(f.yaw+d+q)*3.5)&&!G.street.blocked(f.x+Math.sin(f.yaw+d+q)*3,f.z+Math.cos(f.yaw+d+q)*3,.25)).length;let b=0,bw=w(0);for(const d of[.6,-.6,1.2,-1.2,1.9,-1.9,2.5,-2.5,3.14]){if(bw===3)break;const v=w(d);if(v>bw){bw=v;b=d}}f.yaw+=b}const a=f.yaw+Math.sin(this.a*.35)*.55,face=this.r>=5;const r=face?1.35:3;tx=f.x;tz=f.z;ty=f.y+(face?1.6:.95);x=tx+Math.sin(a)*r;z=tz+Math.cos(a)*r;y=f.y+(face?1.65:1.25);fov=36}
   else if(this.kind==='work'){const c=G.car,a=c.yaw+.7+this.a*.12,r=c.hl*2.6+1;tx=c.x;tz=c.z;ty=c.y+.7;x=tx+Math.sin(a)*r;z=tz+Math.cos(a)*r;y=c.y+1.7}
   else if(f){const a=p.yaw-.62;tx=p.x+p.nx*.5;tz=p.z+p.nz*.5;ty=p.y+1.25;x=p.x+Math.sin(a)*3.7;z=p.z+Math.cos(a)*3.7;y=p.y+1.7;fov=44}else return false;
+  const free=k=>{const a=tx+(x-tx)*k,b=tz+(z-tz)*k,q=k+.35/Math.max(1,Math.hypot(x-tx,z-tz));return!G.street.blocked(a,b,.25)&&G.play.C.clear(tx,tz,tx+(x-tx)*q,tz+(z-tz)*q)};let k=1;while(k>.45&&!free(k))k-=.08;if(k<1){x=tx+(x-tx)*k;z=tz+(z-tz)*k;fov=Math.min(78,fov/k)}
   y=Math.max(y,W.surface(x,z,{}).y+.4);C.position.set(x,y,z);C.lookAt(tx,ty,tz);C.fov=fov;if(wide)C.setViewOffset(innerWidth,innerHeight,-innerWidth*.16,0,innerWidth,innerHeight);C.updateProjectionMatrix();G.bl=0;this.off=1;return true}
- clean(C){if(this.off){this.off=0;C.clearViewOffset()}}
+ clean(C){this.yk=null;if(this.off){this.off=0;C.clearViewOffset()}}
  update(){const G=this.G,p=this.p;if(!p)return;if(G.play.stars||G.play.C.hitT>G.t-.3||G.run||this.kind!=='work'&&!G.foot)this.close()}
 }
 // ---- the phone ----
@@ -58,7 +59,7 @@ const APPS=[['map','Map','M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14'],['w
 export class Phone{
  constructor(G){this.G=G;this.on=0;const e=this.e=$('#phone');e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b||b.disabled)return;this.i=+b.dataset.i;this.enter()})}
  toggle(){this.on?this.close():this.open()}
- open(app=null){const G=this.G;if(G.run||G.play.scene||G.counter.on||G.play.C.dead)return;this.on=1;this.app=app;this.i=0;this.e.hidden=false;requestAnimationFrame(()=>this.e.classList.add('up'));if(document.pointerLockElement)document.exitPointerLock();G.snd.hit('switch',{g:.4});this.draw()}
+ open(app=null){const G=this.G;if(G.run||G.play.scene||G.counter.on||G.play.C.dead)return;this.on=1;this.app=app;this.i=0;this.e.hidden=false;requestAnimationFrame(()=>this.e.classList.add('up'));if(document.pointerLockElement)document.exitPointerLock();G.snd.hit('switch',{g:.4});this.draw();G.voice.once('phone','hamza','Your phone works everywhere now. I fixed it. Do not ask how.')}
  close(){this.on=0;this.e.classList.remove('up');this.G.snd.hit('switch',{g:.3});setTimeout(()=>{if(!this.on)this.e.hidden=true},220)}
  rows(){const G=this.G,P=G.play,s=G.save,a=this.app,L=[],add=(n,d,act,v='')=>L.push({n,d,act,v}),free=!P.job&&!P.taxi&&!P.stars;
   if(a==='work'){if(P.job||P.taxi||P.cargo)add('Stop this work','You keep what you earned',()=>{P.taxi=false;P.food=false;P.cargo=null;P.job?.finish(false,'You walked away');this.close()});add('Taxi','Passengers, for as long as you like',free&&!G.foot?()=>{this.close();P.fare()}:0,'about Rs 700 each');add('Food delivery','Pick up at a dhaba, deliver while it is hot. A bike is best',free?()=>{this.close();P.delivery()}:0,'about Rs 900 each');for(const[c,n,p]of P.loads())add(`Cargo to ${n}`,'Over the motorway to another city. A pickup pays half more',free&&!P.cargo?()=>{this.close();P.haul(c,p)}:0,money(p));add('Bounty','Somebody dangerous, somewhere near',free?()=>{this.close();P.bounty()}:0,'Rs 3,500');add('Sell a car','Take one from the street to a workshop, marked W',null,'up to Rs 9,000');add('Races','Coloured rings on the map',()=>{this.close();G.ui.bigMap()},'up to Rs 12,000')}
