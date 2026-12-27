@@ -33,7 +33,7 @@ export class Run{
  get done(){return this.cps?this.cp+(this.lap-1)*this.cps.length:0}
  next(k=0){if(!this.cps)return null;let i=this.cp+k,l=this.lap;if(i>=this.cps.length){if(!this.ev.laps||l>=this.ev.laps)return null;i-=this.cps.length;l++}const last=i===this.cps.length-1&&(!this.ev.laps||l>=this.ev.laps);return{...this.cps[i],last}}
  // position in the field, 1 = leading
- place(){const me=this.prog;return 1+this.G.rivals.filter(r=>(r.finish||0)>0||r.prog>me).length}
+ place(){const me=this.prog;return 1+this.G.rivals.filter(r=>(r.finish||0)>0||r.prog>me).length+this.G.net.racers().filter(r=>this.state==='end'?r.fin&&r.fin<this.t:r.fin||r.prog>me).length}
  update(dt){const G=this.G,c=G.car,ev=this.ev;this.t+=dt;if(this.state==='count'){const k=Math.ceil(-this.t);if(k<this.lastC&&k>=0){this.lastC=k;if(k>0&&k<=3){G.ui.count(k);G.snd.beep(false)}if(k===0){G.ui.count('GO');G.snd.beep(true);this.state='run'}}return}
   if(this.state!=='run')return;const R=ev.route;
   if(R){const[s,d]=track(R,c.x,c.z,this.s);this.s=s;this.prog=s;this.d=d;const q=at(R,s);const dir=c.vx*q.dx+c.vz*q.dz;this.wrong=dir<-4&&d<25?this.wrong+dt:0;for(const r of G.rivals){if(r.finish)continue;r.prog=r.s;if(r.s>=(R.loop?R.len*ev.laps:R.len-4)){r.finish=this.t;r.car.done=true}}}
@@ -43,8 +43,8 @@ export class Run{
   else if(this.limit&&this.t>this.limit)return this.finish(false,'Out of time')}
  split(){const G=this.G;if(['sprint','circuit'].includes(this.ev.type))return ord(this.place())+' place';if(this.limit&&this.ev.type==='delivery')return Math.ceil(this.limit-this.t)+' s left';return fmtTime(this.t)}
  show(){this.G.gates.set(0,this.next(),this.next()?.last);const k=this.ev.type==='delivery'?null:this.next(1);this.G.gates.set(1,k,false);if(this.ev.type==='delivery')this.G.gps(this.next())}
- finish(ok,why=''){if(this.state==='end')return;this.state='end';const G=this.G,ev=this.ev;let medal=0,rows=[];const best=store.get('best',{});
-  if(ok){if(ev.type==='sprint'||ev.type==='circuit'){const p=this.place();this.pos=p;medal=p===1?3:p===2?2:p===3?1:0;rows=[{n:'You',t:this.t,me:1,c:G.car.s.name},...G.rivals.map(r=>({n:r.name,c:r.car.s.name,t:r.finish||this.t+Math.max(.6,((ev.laps?ev.route.len*ev.laps:ev.route.len)-r.prog)/Math.max(14,ev.route.len*(ev.laps||1)/this.t))}))].sort((a,b)=>a.t-b.t)}
+ finish(ok,why=''){if(this.state==='end')return;this.state='end';const G=this.G,ev=this.ev;if(ok)G.net.fin=Math.round(this.t*100)/100;let medal=0,rows=[];const best=store.get('best',{});
+  if(ok){if(ev.type==='sprint'||ev.type==='circuit'){const p=this.place();this.pos=p;medal=p===1?3:p===2?2:p===3?1:0;rows=[{n:'You',t:this.t,me:1,c:G.car.s.name},...G.net.racers().map(r=>({n:r.f.name,c:r.f.car?.s.name||'',t:r.fin||this.t+Math.max(.6,((ev.laps?ev.route.len*ev.laps:ev.route.len)-r.prog)/20)})),...G.rivals.map(r=>({n:r.name,c:r.car.s.name,t:r.finish||this.t+Math.max(.6,((ev.laps?ev.route.len*ev.laps:ev.route.len)-r.prog)/Math.max(14,ev.route.len*(ev.laps||1)/this.t))}))].sort((a,b)=>a.t-b.t)}
    else if(ev.type==='time')medal=this.t<=this.gold?3:this.t<=this.silver?2:1;else if(ev.type==='drift'){this.score+=Math.round(this.combo);this.combo=0;medal=this.score>=this.goal[0]?3:this.score>=this.goal[1]?2:this.score>=this.goal[2]?1:0}else if(ev.type==='escape')medal=this.t<70?3:this.t<120?2:1;else{const l=(this.limit-this.t)/this.limit;medal=l>.25?3:l>.1?2:1}}
   const old=best[ev.id]||{};const cash=Math.round(ev.prize*[.12,.45,.7,1][medal]*(ok?1:.5)*(old.m>=medal&&medal?.6:1)/50)*50;const val=ev.type==='drift'?this.score:this.t;const rec=ok&&(old.v===undefined||(ev.type==='drift'?val>old.v:val<old.v));if(ok){best[ev.id]={m:Math.max(old.m||0,medal),v:rec?val:old.v};store.set('best',best)}
   G.earn(cash);medal?G.snd.win():G.snd.beep(false);G.ended({ok,why,medal,cash,rows,t:this.t,score:this.score,rec,ev,pos:this.pos})}

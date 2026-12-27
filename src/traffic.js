@@ -17,7 +17,7 @@ const mixes={pk:[['suzuki-carry',3],['toyota-corolla',2],['honda-city',3],['suzu
  newyork:[['toyota-camry',5,'#e9a800'],['kia-sportage',2],['toyota-prius',1.4],['mercedes-gclass',1],['toyota-land-cruiser',1]],
  tokyo:[['toyota-prius',4],['suzuki-swift',2],['toyota-corolla',1],['toyota-camry',2,'#15233b'],['suzuki-carry',2],['honda-city',1]]};
 const COL=['#e8e8e6','#e8e8e6','#c5c8ca','#8b9095','#1a1c1f','#1a1c1f','#5b1a1f','#23364f','#6f7f86','#b9b29f'].map(c=>new T.Color(c));
-const load=async id=>KITS[id]?KITS[id]():model(id,true);
+export const load=async id=>KITS[id]?KITS[id]():model(id,true);
 // Draws every ordinary vehicle of one type with a handful of instanced meshes.
 class Fleet{
  constructor(M,cap,scene){this.M=M;this.cap=cap;this.body=[];this.wh=[];M.scene.updateMatrixWorld(true);const add=(o,n,list,i)=>{let m=o.material;const k=m.name;if(k==='paint'){m=new T.MeshStandardMaterial({metalness:.3,roughness:.3,map:m.map||null})}else if(k==='tail'){m=new T.MeshBasicMaterial()}const I=new T.InstancedMesh(o.geometry,m,n);I.frustumCulled=false;I.castShadow=k!=='glass';I.receiveShadow=true;I.count=0;I.instanceMatrix.setUsage(T.DynamicDrawUsage);if(k==='paint'||k==='tail'){I.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3)}scene.add(I);list.push({I,k,i,L:o.matrixWorld.clone()})};
