@@ -277,6 +277,12 @@ func use() -> bool:
 	if failed:
 		failed = false
 		si = cp - 1
+		# enough rounds to have a fair second try
+		for w: String in g.player.ammo:
+			var a: Dictionary = g.player.ammo[w]
+			var m := int(g.data.weapons[w].mag)
+			if int(a.mag) + int(a.bag) < m * 4:
+				a.bag = m * 4 - int(a.mag)
 		g.hud.banner("", "")
 		next()
 		return true
@@ -392,7 +398,7 @@ func foe(p: Vector3, arm: String, k: int) -> Npc:
 	var n := g.crowd.spawn(lc[0], lc[1], p, randf() * TAU)
 	n.role = "foe"
 	n.keep = true
-	n.hp = {"fist": 70.0, "bat": 80.0}.get(arm, 100.0) as float
+	n.hp = {"fist": 60.0, "bat": 65.0}.get(arm, 80.0) as float
 	n.brave = 1.0
 	n.lang = g.crowd.tongue(city)
 	n.acc = 1.5
@@ -512,7 +518,7 @@ func _physics_process(dt: float) -> void:
 					_spawn_foes(target, step.n, step.arm)
 					target = Vector3.INF
 			else:
-				var alive := foes.filter(func(n: Npc) -> bool: return is_instance_valid(n) and not n.dead)
+				var alive := foes.filter(func(n: Variant) -> bool: return is_instance_valid(n) and not n.dead)
 				g.hud.goal("Enemies left: %d" % alive.size())
 				for n: Npc in alive:
 					if n.state in ["stand", "walk"]:

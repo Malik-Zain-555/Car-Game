@@ -154,11 +154,12 @@ func look() -> Dictionary:
 
 # ---- options -----------------------------------------------------------------
 const Q := {
-	"low": {"scale": 0.67, "shadow": 1024, "sdist": 70.0, "r": 2, "far": 4, "peds": 14, "cars": 12, "aa": 0, "ssao": false, "glow": false, "ssr": false, "lamps": 2, "vol": false, "shadows": true, "split": 1},
-	"medium": {"scale": 0.77, "shadow": 2048, "sdist": 120.0, "r": 2, "far": 5, "peds": 22, "cars": 17, "aa": 1, "ssao": false, "glow": true, "ssr": false, "lamps": 4, "vol": false, "shadows": true, "split": 2},
-	"high": {"scale": 1.0, "shadow": 2048, "sdist": 180.0, "r": 3, "far": 6, "peds": 30, "cars": 22, "aa": 2, "ssao": true, "glow": true, "ssr": false, "lamps": 6, "vol": false, "shadows": true, "split": 4},
-	"ultra": {"scale": 1.0, "shadow": 4096, "sdist": 260.0, "r": 4, "far": 8, "peds": 40, "cars": 28, "aa": 3, "ssao": true, "glow": true, "ssr": true, "lamps": 6, "vol": true, "shadows": true, "split": 4}}
+	"low": {"scale": 0.67, "shadow": 1024, "sdist": 70.0, "r": 2, "far": 4, "peds": 18, "cars": 14, "aa": 0, "ssao": false, "glow": false, "ssr": false, "lamps": 2, "vol": false, "shadows": true, "split": 1},
+	"medium": {"scale": 0.77, "shadow": 2048, "sdist": 120.0, "r": 2, "far": 5, "peds": 30, "cars": 20, "aa": 1, "ssao": false, "glow": true, "ssr": false, "lamps": 4, "vol": false, "shadows": true, "split": 2},
+	"high": {"scale": 1.0, "shadow": 2048, "sdist": 180.0, "r": 3, "far": 6, "peds": 42, "cars": 26, "aa": 2, "ssao": true, "glow": true, "ssr": false, "lamps": 6, "vol": false, "shadows": true, "split": 4},
+	"ultra": {"scale": 1.0, "shadow": 4096, "sdist": 260.0, "r": 4, "far": 8, "peds": 56, "cars": 34, "aa": 3, "ssao": true, "glow": true, "ssr": true, "lamps": 6, "vol": true, "shadows": true, "split": 4}}
 var q := "medium"
+var going := false
 var nlamps := 4
 
 func guess() -> String:
@@ -286,7 +287,9 @@ func start(cont: bool) -> void:
 	story.resume(cont)
 
 ## Moves the player anywhere on the map and waits until the ground there exists.
+## The world loads around `p` meanwhile, not around the player, who is still in the old place.
 func go(p: Vector3, y := 0.0) -> void:
+	going = true
 	world.focus = p
 	player.set_physics_process(false)
 	crowd.clear()
@@ -305,8 +308,15 @@ func go(p: Vector3, y := 0.0) -> void:
 		player.global_position = p
 	else:
 		player.teleport(p, y)
+	going = false
 	player.set_physics_process(true)
 	_edge.clear()
+	# the street is already alive when you get there
+	for f: Object in [crowd, traffic]:
+		f.fresh = true
+		for i in 60:
+			f._fill(p)
+		f.fresh = false
 
 func save() -> void:
 	if not playing or story.no_save():
@@ -422,6 +432,10 @@ func seat(n: Person, c: Car, k: int) -> void:
 			p.x = 0.0
 			p.z = 0.25
 		n.position = p - hip + Vector3(0, 0.04, 0)
+		# tall drivers sink into low cars instead of looking out through the roof
+		var top := n.position.y + n.skel.get_bone_global_pose(n.skel.find_bone("Head")).origin.y + 0.2
+		if c.id != "rickshaw":
+			n.position.y -= clampf(top - (c.half.y - 0.05), 0.0, 0.3)
 	if n is Npc:
 		n.set_far(true)
 		n.set_process(false)
@@ -699,7 +713,7 @@ func _process(dt: float) -> void:
 		return
 	var eye := cam.global_position
 	if playing:
-		if not film.on:
+		if not film.on and not going:
 			world.focus = player.pos() + player.vel() * 1.6
 		var c := world.city_name(player.pos())
 		sky.enter(c)

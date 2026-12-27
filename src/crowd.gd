@@ -13,6 +13,7 @@ var cap := 26
 var _t := 0.0
 var _pq := PhysicsRayQueryParameters3D.new()
 var bodies: Array[Npc] = []
+var fresh := false
 
 ## id and clothes of a random local
 func local(city: String, female := -1) -> Array:
@@ -68,11 +69,41 @@ func spawn(id: String, o: Dictionary, p: Vector3, y := 0.0) -> Npc:
 func drop(n: Npc) -> void:
 	all.erase(n)
 	bodies.erase(n)
+	if is_instance_valid(n.car):
+		n.car.riders.erase(n)
+		if n.car.driver == n:
+			n.car.driver = null
 	n.queue_free()
+
+## What the dead leave behind: money, rounds, sometimes their gun.
+func loot(n: Npc) -> void:
+	n.looted = true
+	var got: Array = []
+	if n.cash > 0:
+		g.pay(n.cash)
+	var d: Dictionary = g.data.weapons.get(n.weapon, {})
+	var p := g.player
+	if d.has("gun"):
+		var k := randi_range(int(d.mag) / 2 + 2, int(d.mag) + 4)
+		if p.owned.has(n.weapon):
+			p.ammo[n.weapon].bag = int(p.ammo[n.weapon].bag) + k
+			got.append("%d rounds" % k)
+		else:
+			g.shops.give(n.weapon, k)
+			got.append(d.n)
+	elif n.weapon == "bat" and not p.owned.has("bat"):
+		g.shops.give("bat", 0)
+		got.append(d.n)
+	if n.role == "foe" and randf() < 0.18:
+		g.st.med = int(g.st.med) + 1
+		got.append("First aid kit")
+	if got.size():
+		g.hud.note("Picked up: " + ", ".join(got))
+		g.snd.ui("cloth_1", -8)
 
 func clear(everyone := false) -> void:
 	for n: Npc in all.duplicate():
-		if everyone or not n.keep:
+		if everyone or not n.keep and n.car == null:
 			drop(n)
 
 func push(n: Npc) -> Vector3:
@@ -128,7 +159,7 @@ func ray(o: Vector3, d: Vector3, far: float, skip: Object) -> Array:
 		var y := p.y - c.y
 		var hd := Vector2(p.x - c.x, p.z - c.z).length()
 		var tall := 1.8 if n.car == null else 1.5
-		if y < 0.0 or y > tall or hd > (0.27 if y < 1.5 else 0.15):
+		if y < 0.0 or y > tall or hd > ((0.33 if skip is Player else 0.27) if y < 1.5 else 0.16):
 			continue
 		if best.is_empty() or tt < best[1]:
 			best = [n, tt, p]
@@ -169,6 +200,8 @@ func _physics_process(dt: float) -> void:
 			drop(n)
 			continue
 		n.tick(dt)
+		if n.dead and not n.looted and g.player.car == null and g.player.mode == "foot" and n.t < -0.8 and n.rag_pos().distance_to(g.player.global_position + Vector3(0, 0.4, 0)) < 1.7:
+			loot(n)
 		if n.dead or n.car:
 			continue
 		for c in movers:
@@ -214,7 +247,7 @@ func _fill(pp: Vector3) -> void:
 		busy *= 0.25
 	if k >= cap * busy or g.player.vel().length() > 26.0:
 		return
-	var l := g.world.core.edges_near(pp.x, pp.z, 0.0 if k < 5 else 25.0, 120.0, 6)
+	var l := g.world.core.edges_near(pp.x, pp.z, 0.0 if k < 5 or fresh else 25.0, 120.0 if not fresh else 80.0, 6)
 	if l.is_empty():
 		return
 	for tr in 5:
@@ -228,7 +261,7 @@ func _fill(pp: Vector3) -> void:
 		var o: float = sd * (i.w * 0.5 + maxf(0.8, i.sw * 0.55))
 		var p := Vector3(a[0] + a[4] * o, a[1], a[2] - a[3] * o)
 		var d := p.distance_to(pp)
-		if d < 28.0 or d > 125.0 or g.world.core.blocked(p.x, p.z, 0.4) or (d < 75.0 and g.on_screen(p)):
+		if d < (7.0 if fresh else 28.0) or d > 125.0 or g.world.core.blocked(p.x, p.z, 0.4) or (not fresh and d < 75.0 and g.on_screen(p)):
 			continue
 		var lc := local(city)
 		var n := spawn(lc[0], lc[1], p, randf() * TAU)

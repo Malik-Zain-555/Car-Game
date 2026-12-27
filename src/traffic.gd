@@ -36,6 +36,8 @@ class Ai:
 	var top := 24.0
 	var on_end := Callable()
 
+var fresh := false
+
 func pick(city: String) -> String:
 	var k := city if MIX.has(city) else ("country" if city == "" else "pk")
 	var m: Array = MIX[k]
@@ -365,6 +367,12 @@ func _steer(c: Car, to: Vector3, want: float) -> void:
 		c.thr = 0.12
 		c.brk = 0.0
 
+func _alone(c: Car) -> bool:
+	for o in all:
+		if o != c and o.global_position.distance_squared_to(c.global_position) < 30.0:
+			return false
+	return true
+
 func _chase(c: Car, a: Ai, dt: float) -> void:
 	c.sleeping = false
 	var p := c.global_position
@@ -374,9 +382,26 @@ func _chase(c: Car, a: Ai, dt: float) -> void:
 		c.brk = 1.0
 		c.steer_in = -signf(c.steer_in) if c.steer_in != 0 else 0.6
 		return
-	a.stuck = a.stuck + dt if absf(c.speed) < 1.0 and c.thr > 0.4 else 0.0
-	if a.stuck > 1.6:
+	# out of sight nothing holds a chaser up: it slips through traffic and steps past whatever it is caught on
+	var away := p.distance_to(g.player.pos())
+	var ghost: bool = c.collision_layer == 32
+	if away > 75.0 and not g.on_screen(p) and not ghost and a.kind == "chase":
+		c.collision_layer = 32
+		c.collision_mask = 1
+	elif ghost and (away < 60.0 or g.on_screen(p)) and _alone(c):
+		c.collision_layer = 2
+		c.collision_mask = 1 | 2 | 8
+	a.stuck = a.stuck + dt if absf(c.speed) < 1.5 and c.thr > 0.4 else maxf(0.0, a.stuck - dt)
+	if a.stuck > 1.2:
 		a.stuck = 0.0
+		if c.collision_layer == 32 and a.pi < a.path.size() - 1:
+			var q0 := a.path[a.pi]
+			var q1 := a.path[a.pi + 1]
+			if q0.distance_to(g.player.pos()) > 60.0 and not g.on_screen(q0):
+				c.place(q0, atan2(q1.x - q0.x, q1.z - q0.z))
+				c.linear_velocity = c.fwd() * 9.0
+				c._last_v = c.linear_velocity
+				return
 		a.back = 1.3
 		return
 	if c.upside() and absf(c.speed) < 1.0:
@@ -399,6 +424,9 @@ func _chase(c: Car, a: Ai, dt: float) -> void:
 			a.rep = clampf(d / 90.0, 1.5, 6.0)
 			a.path = g.world.core.route(p.x, p.z, tp.x, tp.z)
 			a.pi = 0
+			# do not turn back to a corner that is already behind
+			while a.pi < a.path.size() - 1 and p.distance_to(a.path[a.pi + 1]) < a.path[a.pi].distance_to(a.path[a.pi + 1]) + 2.0:
+				a.pi += 1
 	if a.path.size() < 2:
 		_steer(c, g.player.pos(), 8.0)
 		return
@@ -430,7 +458,7 @@ func _chase(c: Car, a: Ai, dt: float) -> void:
 	aim += Vector3(dv.z, 0, -dv.x) * 1.9
 	# swing around cars in the way
 	for o in all:
-		if o == c or o == g.player.car:
+		if o == c or o == g.player.car or c.collision_layer == 32:
 			continue
 		var r := c.global_transform.affine_inverse() * o.global_position
 		if r.z > 0.0 and r.z < 6.0 + c.speed * 0.8 and absf(r.x) < 2.0 and o.linear_velocity.length() < c.speed:
@@ -456,7 +484,7 @@ func _fill(pp: Vector3) -> void:
 	if k >= int(cap * busy):
 		return
 	var fast := g.player.vel().length() > 14.0
-	var l := g.world.core.edges_near(pp.x, pp.z, 90.0 if not fast else 150.0, 300.0, 4)
+	var l := g.world.core.edges_near(pp.x, pp.z, (0.0 if fresh else 90.0) if not fast else 150.0, 300.0 if not fresh else 200.0, 4)
 	if l.is_empty():
 		return
 	for tr in 6:
@@ -471,7 +499,7 @@ func _fill(pp: Vector3) -> void:
 		a.lane = lane_of(i, a.dir)
 		var p := at(a, a.s)
 		var d := p.distance_to(pp)
-		if d < 80.0 or (d < 190.0 and g.on_screen(p)):
+		if d < (22.0 if fresh else 80.0) or (not fresh and d < 190.0 and g.on_screen(p)):
 			continue
 		var ok := true
 		for c in all:
@@ -509,7 +537,7 @@ func _park(pp: Vector3, city: String) -> void:
 	var q := g.world.core.edge_at(e, s)
 	var o: float = (i.w * 0.5 - 1.05) * (1.0 if i.left else -1.0)
 	var p := Vector3(q[0] + q[4] * o, q[1], q[2] - q[3] * o)
-	if g.on_screen(p) and p.distance_to(pp) < 150.0:
+	if not fresh and g.on_screen(p) and p.distance_to(pp) < 150.0:
 		return
 	for c in all:
 		if c.global_position.distance_to(p) < 9.0:

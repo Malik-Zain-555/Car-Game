@@ -20,6 +20,8 @@ var owned := {"fist": true}
 var aiming := false
 var combo := 0
 var _acttime := 0.0
+var _calm := 0.0
+var _stag := -9.0
 var _gap := 0.0
 var _vy := 0.0
 var _hurt := 0.0
@@ -159,7 +161,7 @@ func melee() -> void:
 	var n: String = "swing" if weapon in ["bat", "knife"] else ["jab", "cross", "hook"][combo % 3]
 	combo += 1
 	_acttime = body.once(n, 1.25) * 0.78
-	_swing = {"dmg": w.dmg * (1.25 if n == "hook" else 1.0), "r": w.r + 0.35, "t": _acttime * 0.45}
+	_swing = {"dmg": w.dmg * (1.25 if n == "hook" else 1.0), "r": w.r + 0.6, "t": _acttime * 0.45}
 	g.snd.at("batswing_%d" % randi_range(1, 3), global_position, -8)
 
 func _flat_fwd() -> Vector3:
@@ -170,8 +172,7 @@ func _wish() -> Vector3:
 	var r := Vector3(-f.z, 0, f.x)
 	return (f * ax("back", "forward") + r * ax("left", "right")).limit_length(1.0)
 
-func shoot(dt: float) -> void:
-	_gap -= dt
+func shoot() -> void:
 	var w := wdef()
 	if not w.has("gun") or _gap > 0.0 or _acttime > 0.0:
 		return
@@ -206,11 +207,13 @@ func damage(a: float, from := Vector3.INF, why := "") -> void:
 		a *= 0.55
 	hp -= a
 	_hurt = 1.0
+	_calm = 0.0
 	shake = maxf(shake, minf(0.5, a * 0.02))
 	g.hud.hurt(a)
 	if hp <= 0.0:
 		die(why, from)
-	elif not car and a > 9 and _acttime <= 0.0:
+	elif not car and a > 9 and _acttime <= 0.0 and g.now - _stag > 1.6:
+		_stag = g.now
 		_acttime = body.once("hit" if randf() < 0.6 else "hith", 1.4) * 0.6
 		_swing = {}
 
@@ -455,10 +458,13 @@ func _walk(dt: float) -> void:
 	if aiming or (is_gun() and act("attack")):
 		yaw = lerp_angle(yaw, cyaw + PI, 1.0 - exp(-dt * 20.0))
 		if act("attack"):
-			shoot(dt)
+			shoot()
 	elif w.length() > 0.12 and _acttime <= 0.0:
 		yaw = lerp_angle(yaw, atan2(w.x, w.z), 1.0 - exp(-dt * 11.0))
-	_gap = maxf(-0.1, _gap - (0.0 if aiming else dt))
+	_gap = maxf(-0.1, _gap - dt)
+	_calm += dt
+	if _calm > 5.0 and hp < 50.0:
+		hp = minf(50.0, hp + dt * 5.0)
 	body.rotation.y = yaw
 	if _acttime <= 0.0 or not body.busy():
 		var long := wdef().has("long")

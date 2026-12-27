@@ -27,10 +27,12 @@ func shot(n: String) -> void:
 	get_viewport().disable_3d = true
 	Engine.max_fps = 0
 	say(n)
-func begin(cont := false) -> void:
+func begin(cont := false, m := -1) -> void:
 	get_viewport().disable_3d = true
 	Engine.max_fps = 0
 	g.start(cont)
+	if m >= 0:
+		g.st.mission = m
 	var t := 0.0
 	while not g.playing and t < 40.0:
 		await wait(0.1)

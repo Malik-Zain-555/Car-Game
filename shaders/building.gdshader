@@ -33,5 +33,6 @@ void fragment(){
   c*=1.-.35*bx(vF.y,H-.42,H-.3,fh+.02);
  }
  if(wn.y>.3&&g_snow>.01)c=mix(c,vec3(.8,.85,.92),g_snow*smoothstep(.15,.45,vn(wp.xz*.4)*.6+g_snow*.4));else if(g_snow>.01)c=mix(c,vec3(.8,.85,.92),g_snow*.55*smoothstep(.5,0.,vF.y+vn(wp.xz*1.5)*.4));
- ALBEDO=c*(1.-g_wet*.15);ROUGHNESS=R;METALLIC=M;SPECULAR=.4;EMISSION=EM*EM*.8+EM*.25;if(abs(wn.y)<.5&&dist<70.)NORMAL=bump(NORMAL,VERTEX,B,.035*(1.-smoothstep(30.,70.,dist)));
+ if(any(isnan(c))||any(isinf(c))||isnan(R)||isnan(M)){c=tint*.45;R=.9;M=0.;}if(any(isnan(EM))||any(isinf(EM)))EM=vec3(0.);if(isnan(B)||isinf(B))B=0.;c=clamp(c,vec3(0.),vec3(1.));R=clamp(R,.06,1.);EM=clamp(EM,vec3(0.),vec3(4.));
+ ALBEDO=c*(1.-g_wet*.15);ROUGHNESS=R;METALLIC=M;SPECULAR=.4;EMISSION=EM*EM*.4+EM*.3;if(abs(wn.y)<.5&&dist<70.)NORMAL=bump(NORMAL,VERTEX,B,.035*(1.-smoothstep(30.,70.,dist)));
 }

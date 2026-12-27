@@ -31,6 +31,7 @@ var _swing := -1.0
 var _path := PackedVector3Array()
 var _pi := 0
 var cash := 0
+var looted := false
 var hail := ""
 var lang := "ur"
 signal died(n: Npc)
@@ -287,18 +288,40 @@ func _fight(dt: float) -> void:
 				play("rifle" if w.has("long") else "aim", 0.15)
 			if cd <= 0.0:
 				cd = w.gap * randf_range(1.0, 1.5) if randf() < 0.65 and w.has("auto") else randf_range(0.7, 1.7)
+				if foe is Player:
+					# three guns at most keep firing, the others wait their turn
+					var ahead := 0
+					for o: Npc in g.crowd.all:
+						if o != self and not o.dead and o.foe == foe and o.state == "fight" and o.car == null and o.position.distance_squared_to(p) < d * d:
+							ahead += 1
+					if ahead >= 3:
+						cd *= 3.0
 				var m := hand() + basis.z * 0.3
 				var to: Vector3 = p + Vector3(0, 0.95, 0)
 				var sp: float = 0.032 * acc * (1.0 + (foe as Player).vel().length() * 0.09 if foe is Player else 1.0)
 				var dv := (to - m).normalized()
 				dv = (dv + Vector3(randfn(0, sp), randfn(0, sp * 0.8), randfn(0, sp))).normalized()
-				g.bullet(m, dv, w.r, w.dmg * (0.34 if foe is Player else 0.8), self, m)
+				g.bullet(m, dv, w.r, w.dmg * (0.24 if foe is Player else 0.8), self, m)
 				g.snd.at(w.snd, position, 2, randf_range(0.95, 1.05), 200.0)
 	else:
+		# only two at a time step in, the rest circle and wait for an opening
+		if foe is Player and d < 4.5 and _swing <= 0.0 and role != "cop":
+			var closer := 0
+			for o: Npc in g.crowd.all:
+				if o != self and not o.dead and o.state == "fight" and o.foe == foe and o.car == null and o.position.distance_squared_to(p) < d * d:
+					closer += 1
+			if closer >= 2:
+				var out := (position - p).normalized()
+				var side := out.cross(Vector3.UP) * (1.0 if get_instance_id() % 2 else -1.0)
+				_go(p + out * 3.3 + side * 1.2, 1.3, dt)
+				_turn(p - position, dt, 14.0)
+				if not busy():
+					play("guard", 0.2)
+				return
 		if _swing > 0.0:
 			_swing -= dt
 			if _swing <= 0.0:
-				g.punch(self, position + Vector3(0, 1, 0), Vector3(sin(yaw), 0, cos(yaw)), w.r + 0.3, w.dmg * 0.55)
+				g.punch(self, position + Vector3(0, 1, 0), Vector3(sin(yaw), 0, cos(yaw)), w.r + 0.3, w.dmg * (0.24 if foe is Player else 0.6))
 			return
 		if d > w.r + 0.1:
 			if d > 40.0:
@@ -312,7 +335,7 @@ func _fight(dt: float) -> void:
 			vel = Vector3.ZERO
 			_turn(p - position, dt, 12.0)
 			if cd <= 0.0:
-				cd = randf_range(0.8, 1.7)
+				cd = randf_range(1.1, 2.2)
 				_swing = 0.28
 				once("swing" if weapon != "fist" else ["jab", "cross", "hook"][randi() % 3], 1.25)
 				g.snd.at("batswing_%d" % randi_range(1, 3), position, -10)

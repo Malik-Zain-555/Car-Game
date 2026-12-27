@@ -155,6 +155,7 @@ func play(step: Dictionary, at: Vector3) -> void:
 			_props.append(m)
 		a.look = pl.body.head_pos() if absf(w) < 5 else Vector3.INF
 		actors[ids[k]] = a
+	_dress(c, fd, rt, at)
 	pl.body.look = actors[ids[0]].head_pos() if n else Vector3.INF
 	attr.dof_blur_far_enabled = true
 	attr.dof_blur_far_distance = 7.0
@@ -212,6 +213,35 @@ func play(step: Dictionary, at: Vector3) -> void:
 	g.law.off = false
 	on = false
 	g.hud.fade(0.0, 0.5)
+
+## A few things standing about, so a scene is somewhere and not nowhere. The same place always looks the same.
+func _dress(c: Vector3, fd: Vector3, rt: Vector3, at: Vector3) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = int(at.x * 7.0) + int(at.z * 13.0)
+	var city := g.world.city_name(c)
+	var pk: bool = city == "" or g.world.defs[city].get("pk", 0) == 1
+	var l: Array = ["i_charpai", "i_drum", "i_stall", "i_crate", "i_moto", "i_drum", "i_crate"] if pk else ["i_bench", "i_bin", "i_sign", "i_crate", "i_cone"]
+	for k in 8:
+		var a := r.randf_range(0.35, PI - 0.35) + (PI if k % 2 else 0.0)
+		var d := r.randf_range(2.9, 5.2)
+		var p := c + rt * cos(a) * d + fd * sin(a) * d
+		if g.world.core.blocked(p.x, p.z, 0.8) or g.world.core.surface(p.x, p.z).get("k", 1) == 0:
+			continue
+		p.y = g.world.ground_y(p)
+		var near := false
+		for o in _props:
+			near = near or (o as Node3D).global_position.distance_to(p) < 1.9
+		if near or l.is_empty():
+			continue
+		var id: String = l.pop_at(r.randi() % l.size())
+		if not g.world._kit.has(id):
+			continue
+		var m := MeshInstance3D.new()
+		m.mesh = g.world._kit[id][0]
+		add_child(m)
+		m.global_position = p
+		m.rotation.y = r.randf() * TAU
+		_props.append(m)
 
 func leave(ids: Array) -> void:
 	for n: Npc in g.crowd.all:

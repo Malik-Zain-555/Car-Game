@@ -596,6 +596,8 @@ func _process(dt: float) -> void:
 	var vh := root.size.y * 0.115 * smoothstep(0, 1, _barv)
 	bar_t.offset_bottom = vh
 	bar_b.offset_top = -vh
+	subl.offset_top = -150 - vh * 0.75
+	subl.offset_bottom = -20 - vh * 0.75
 	if g == null or not g.playing:
 		return
 	game.visible = not g.film.on and not shotmode

@@ -14,6 +14,7 @@ var off := false             ## scenes and some missions keep the police away
 var _cd := {}
 var _t := 0.0
 var _send := 0.0
+var arrived := false
 var _bust := 0.0
 
 func crime(k: String, p: Vector3) -> void:
@@ -46,6 +47,7 @@ func add(h: float, p: Vector3) -> void:
 func clear() -> void:
 	heat = 0.0
 	level = 0
+	arrived = false
 	calls.clear()
 	g.hud.wanted(0)
 	for c in units:
@@ -137,14 +139,18 @@ func _physics_process(dt: float) -> void:
 			last_seen = pp
 			unseen = 0.0
 		else:
-			unseen += 0.3
+			# they cannot lose someone they have not reached yet
+			for o in officers:
+				if is_instance_valid(o) and o.global_position.distance_to(last_seen) < 90.0:
+					arrived = true
+			unseen += 0.3 if arrived else 0.07
 		g.hud.search(unseen)
 		if unseen > 14.0 + level * 7.0:
 			clear()
 			g.hud.note("You lost the police")
 			return
-	units = units.filter(func(c: Car) -> bool: return is_instance_valid(c) and not c.wreck)
-	officers = officers.filter(func(o: Npc) -> bool: return is_instance_valid(o) and not o.dead)
+	units = units.filter(func(c: Variant) -> bool: return is_instance_valid(c) and not c.wreck)
+	officers = officers.filter(func(o: Variant) -> bool: return is_instance_valid(o) and not o.dead)
 	_send -= dt
 	var want := [0, 1, 2, 3, 4, 5][level] as int
 	if _send <= 0.0 and units.size() < want:
